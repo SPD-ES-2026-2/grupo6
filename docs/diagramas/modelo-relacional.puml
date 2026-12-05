@@ -1,0 +1,69 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName SansSerif
+skinparam shadowing false
+skinparam backgroundColor white
+title SATE — Esquema relacional SQLite
+hide circle
+entity cliente {
+  * id : TEXT PK
+  * nome : TEXT
+  * cpf : TEXT UNIQUE
+  * telefone : TEXT
+  * email : TEXT
+}
+entity equipamento {
+  * id : TEXT PK
+  * cliente_id : TEXT FK
+  * tipo : TEXT
+  * marca : TEXT
+  * modelo : TEXT
+  * numero_serie : TEXT
+}
+entity tecnico {
+  * id : TEXT PK
+  * nome : TEXT
+  * especialidade : TEXT
+  * telefone : TEXT
+  * email : TEXT
+}
+entity ordem_servico {
+  * id : TEXT PK
+  * equipamento_id : TEXT FK
+    tecnico_id : TEXT FK (NULL)
+  * data_abertura : INTEGER UTC ms
+    data_conclusao : INTEGER UTC ms (NULL)
+  * descricao_problema : TEXT
+  * status : TEXT CHECK
+  * valor_total : INTEGER centavos CHECK
+}
+entity diagnostico {
+  * id : TEXT PK
+  * ordem_servico_id : TEXT FK UNIQUE
+  * descricao : TEXT
+  * data_diagnostico : INTEGER UTC ms
+}
+entity servico {
+  * id : TEXT PK
+  * nome : TEXT
+  * descricao : TEXT
+  * valor_base : INTEGER centavos CHECK
+}
+entity item_ordem_servico {
+  * id : TEXT PK
+  * ordem_servico_id : TEXT FK
+  * servico_id : TEXT FK
+  * quantidade : INTEGER CHECK
+  * valor_unitario : INTEGER centavos CHECK
+}
+cliente "1" -- "0..*" equipamento
+equipamento "1" -- "0..*" ordem_servico
+tecnico "0..1" -- "0..*" ordem_servico
+ordem_servico "1" -- "0..1" diagnostico
+ordem_servico "1" -- "0..*" item_ordem_servico
+servico "1" -- "0..*" item_ordem_servico
+legend bottom
+  * NOT NULL · PK chave primária · FK chave estrangeira
+  Índices em FKs dependentes, histórico e situação descritos na seção de modelagem.
+endlegend
+@enduml
