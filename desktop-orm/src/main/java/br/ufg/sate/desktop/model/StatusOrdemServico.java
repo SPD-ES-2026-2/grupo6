@@ -17,7 +17,8 @@ public enum StatusOrdemServico {
     /** Atendimento cancelado antes da manutenção. */
     CANCELADA;
 
-    boolean permite(StatusOrdemServico destino) {
+    /** Indica se o destino é vizinho no fluxo de atendimento. */
+    public boolean permite(StatusOrdemServico destino) {
         return switch (this) {
             case ABERTA -> destino == EM_DIAGNOSTICO || destino == CANCELADA;
             case EM_DIAGNOSTICO -> destino == AGUARDANDO_APROVACAO || destino == CANCELADA;

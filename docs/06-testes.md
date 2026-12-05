@@ -1,25 +1,32 @@
 # Testes
 
-## Validação da etapa 05
+## Resultado da etapa 06
 
-Os testes JUnit 5 estão no módulo `desktop-orm` e executam sem iniciar JavaFX, SQLite, MongoDB ou Redis. A inspeção dos metadados usa a API do ORMLite, sem criar tabelas nem abrir conexões. Os totais abaixo vêm dos relatórios XML do Maven Surefire.
+Os testes JUnit 5 rodam no Maven Surefire. A etapa preserva os 25 unitários já existentes e acrescenta 20 testes de integração SQLite. Os testes de integração usam `@TempDir`, arquivos isolados, JDBC e ORMLite reais. Fecham os recursos antes de remover o arquivo e não usam o banco de desenvolvimento.
 
-| Classe de teste | Executados | Falhas | Erros | Ignorados |
-| --- | ---: | ---: | ---: | ---: |
-| `ClienteTest` | 4 | 0 | 0 | 0 |
-| `DiagnosticoTest` | 2 | 0 | 0 | 0 |
-| `EquipamentoTest` | 2 | 0 | 0 | 0 |
-| `ItemOrdemServicoTest` | 2 | 0 | 0 | 0 |
-| `MapeamentoOrmTest` | 3 | 0 | 0 | 0 |
-| `OrdemServicoTest` | 7 | 0 | 0 | 0 |
-| `ServicoTest` | 2 | 0 | 0 | 0 |
-| `ConversoresTest` | 3 | 0 | 0 | 0 |
-| **Total** | **25** | **0** | **0** | **0** |
+| Classe | Tipo | Executados | Falhas | Erros | Ignorados |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `ClienteTest` | Unitário | 4 | 0 | 0 | 0 |
+| `DiagnosticoTest` | Unitário | 2 | 0 | 0 | 0 |
+| `EquipamentoTest` | Unitário | 2 | 0 | 0 | 0 |
+| `ItemOrdemServicoTest` | Unitário | 2 | 0 | 0 | 0 |
+| `MapeamentoOrmTest` | Unitário | 3 | 0 | 0 | 0 |
+| `OrdemServicoTest` | Unitário | 7 | 0 | 0 | 0 |
+| `ServicoTest` | Unitário | 2 | 0 | 0 | 0 |
+| `ConversoresTest` | Unitário | 3 | 0 | 0 | 0 |
+| `DatabaseManagerTest` | Integração | 4 | 0 | 0 | 0 |
+| `DaoSqliteTest` | Integração | 10 | 0 | 0 | 0 |
+| `EsquemaSqliteTest` | Integração | 6 | 0 | 0 | 0 |
+| **Total** | | **45** | **0** | **0** | **0** |
 
-`mvn clean test`, `mvn -pl desktop-orm -am clean test` e `mvn clean package` passaram com Java 21. Os 25 testes passaram em cada execução. A API ODM ainda não possui testes de aplicação.
+`mvn clean test`, `mvn -pl desktop-orm -am clean test` e `mvn clean package` passaram com Java 21. Os 45 testes passaram em cada execução. A API ODM ainda não possui testes de aplicação. JavaFX, MongoDB e Redis não são inicializados pelas suítes.
 
-## Cobertura e próximos testes
+## Evidências
 
-A suíte cobre identidade automática e fornecida, associações, campos obrigatórios, fluxo da ordem, cronologia, preço histórico, total, limites de centavos, precisão temporal e metadados das anotações. O teste de metadados verifica as sete tabelas interpretadas pelo ORMLite, mas não comprova restrições em um banco ativo.
+- **Infraestrutura** — Criação e reabertura de arquivo, sete tabelas, verificação de `foreign_keys` na conexão gerenciada, fechamento real, descarte do cache ORMLite, isolamento e preservação de esquemas incompatíveis.
+- **CRUD e consultas** — Operações dos DAOs, consultas com parâmetros, correspondência exata, ordenação de histórico, casos ausentes e carga completa da ordem.
+- **Integridade** — Rejeições por UUID ou CPF duplicado, diagnóstico repetido, referências inexistentes e exclusão de registros ainda referenciados. Comandos SQL diretos também verificam nulabilidade, UUID canônico, tipo estrito, quantidade, dinheiro, estado e data.
+- **Conversão física** — O SQLite reportou `text` para UUID e estado e `integer` para dinheiro e data preenchida. Os sete estados foram gravados e lidos. O teste distinguiu SQL NULL de epoch zero e recuperou o limite de `INTEGER` para centavos sem perda.
+- **Atomicidade** — Testes verificaram commit, rollback entre DAOs, falha aninhada tratada, falha inesperada com preservação da causa e rejeição de item que deixaria o total fora do intervalo. Também verificaram a proteção da composição de ordens encerradas.
 
-Na etapa de persistência SQLite, verificar esquema, tipos armazenados, integridade referencial, unicidade e transações com uma conexão real. Depois, cobrir CRUD, serviços, persistência MongoDB e contratos REST. A segunda entrega acrescentará cenários de publicação, recepção, sincronização, idempotência e prevenção de ciclos.
+As etapas seguintes acrescentarão testes de casos de uso dos serviços, persistência MongoDB e contratos REST. A entrega final cobrirá os cenários de integração entre os dois ambientes.

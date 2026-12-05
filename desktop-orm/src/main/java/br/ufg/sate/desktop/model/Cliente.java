@@ -57,7 +57,8 @@ public final class Cliente extends Entidade {
         return email;
     }
 
-    private static String normalizarCpf(String valor) {
+    /** Aceita CPF com ou sem máscara e retorna os onze dígitos. */
+    public static String normalizarCpf(String valor) {
         String cpf = textoObrigatorio(valor, "cpf");
         if (!cpf.matches("[0-9]{11}|[0-9]{3}\\.[0-9]{3}\\.[0-9]{3}-[0-9]{2}")) {
             throw new IllegalArgumentException("CPF deve conter 11 dígitos, com ou sem máscara.");
