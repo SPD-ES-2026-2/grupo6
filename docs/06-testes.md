@@ -78,3 +78,16 @@ java --module-path $mods --add-modules javafx.controls,javafx.fxml  `
 ```
 
 O roteiro só aceita um caminho de banco que ainda não exista. As capturas permanecem na pasta indicada.
+
+## Etapa 09 — API e MongoDB
+
+Os testes unitários do indicador cobrem sucesso e indisponibilidade. Os testes de contexto usam MockMvc e simulam o MongoTemplate para validar JSON, HTTP, OpenAPI, Swagger UI e ocultação da configuração. O Failsafe executa a integração optativa com ping autenticado e Actuator no MongoDB isolado. O [guia da API](08-guia-api-rest.md) reproduz a configuração e os comandos.
+
+| Comando | Desktop | Unitários da API | Contexto HTTP | MongoDB real | Total aprovado |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `mvn clean test` | 62 | 2 | 4 | 0 | 68 |
+| `mvn -pl api-odm -am clean test` | 0 | 2 | 4 | 0 | 6 |
+| `mvn clean package` | 62 | 2 | 4 | 0 | 68 |
+| `mvn -pl api-odm -am -Pmongo-it verify` | 0 | 2 | 4 | 1 | 7 |
+
+Zero falhas, erros ou ignorados em cada execução bem-sucedida. São 69 testes distintos. A [validação HTTP](imagens/validacao-api-etapa09.md) inclui a transição de saúde com uma parada real do MongoDB.

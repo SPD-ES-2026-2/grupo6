@@ -60,4 +60,8 @@ O plugin Maven abriu a janela com um banco temporário. A inspeção direta veri
 
 ## Etapa 09 — Configuração da API Spring Boot
 
-Aguardando autorização.
+Infraestrutura da API implementada e validada em 5 de dezembro de 2026. Spring Boot 3.5.16 executou com Maven e como JAR independente do Desktop. A API oferece identificação, saúde do MongoDB, documento OpenAPI e Swagger UI. O Compose iniciou MongoDB 8.0.38 em loopback, com conta dedicada ao banco sate e volume nomeado preservado.
+
+O Actuator respondeu UP com o MongoDB ativo, DOWN durante a parada e UP após reativação. Java 21 e Maven 3.9.16 executaram as quatro validações previstas. Foram aprovados 62 testes Desktop, seis testes API sem infraestrutura e um teste real com MongoDB isolado. Consulte o [guia de execução](docs/08-guia-api-rest.md) e as [evidências](docs/imagens/validacao-api-etapa09.md).
+
+A entrega acadêmica usa a branch main do [repositório oficial](https://github.com/SPD-ES-2026-2/grupo6). A etapa 10 aguarda autorização. Os requisitos RF13 a RF20 e RF21 a RF27 permanecem nas respectivas etapas de implementação.

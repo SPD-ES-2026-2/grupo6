@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: SATE
+  profiles:
+    default: dev
+  data:
+    mongodb:
+      uri: "${SATE_MONGODB_URI}"
+
+sate:
+  version: "${SATE_API_VERSION:0.1.0}"
+
+server:
+  address: "${SATE_HTTP_ADDRESS:127.0.0.1}"
+  port: "${SATE_HTTP_PORT:8080}"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      show-components: never
+
+logging:
+  level:
+    org.mongodb.driver: 'OFF'
