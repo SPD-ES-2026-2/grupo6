@@ -29,4 +29,18 @@ Os testes JUnit 5 rodam no Maven Surefire. A etapa preserva os 25 unitários já
 - **Conversão física** — O SQLite reportou `text` para UUID e estado e `integer` para dinheiro e data preenchida. Os sete estados foram gravados e lidos. O teste distinguiu SQL NULL de epoch zero e recuperou o limite de `INTEGER` para centavos sem perda.
 - **Atomicidade** — Testes verificaram commit, rollback entre DAOs, falha aninhada tratada, falha inesperada com preservação da causa e rejeição de item que deixaria o total fora do intervalo. Também verificaram a proteção da composição de ordens encerradas.
 
-As etapas seguintes acrescentarão testes de casos de uso dos serviços, persistência MongoDB e contratos REST. A entrega final cobrirá os cenários de integração entre os dois ambientes.
+## Resultado da etapa 07
+
+Os 45 testes anteriores foram preservados. A etapa 07 acrescentou quatro testes unitários de tradução de erros e oito testes de integração dos serviços em arquivos SQLite temporários. O relógio fixo torna as datas reproduzíveis. As suítes não iniciam JavaFX, MongoDB ou Redis.
+
+| Categoria | Executados | Aprovados | Falhas | Erros | Ignorados |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Unitários de domínio, conversores e mapeamento | 25 | 25 | 0 | 0 | 0 |
+| Integração da persistência SQLite | 20 | 20 | 0 | 0 | 0 |
+| Unitários de serviços (`OperacoesTest`) | 4 | 4 | 0 | 0 | 0 |
+| Integração de serviços (`AtendimentoServiceTest`) | 8 | 8 | 0 | 0 | 0 |
+| **Total por execução** | **57** | **57** | **0** | **0** | **0** |
+
+`mvn clean test`, `mvn -pl desktop-orm -am clean test` e `mvn clean package` passaram com Java 21. O cenário completo chegou a `ENTREGUE`. Após reabrir o banco, o teste confirmou UUID, associações, diagnóstico, dois itens, preço histórico, total de R$ 101,00, data de conclusão e presença no histórico. Os demais testes cobrem duplicidades, exclusões impedidas, cancelamento, tentativas de saltos de estado, bloqueio após aprovação, orçamento desatualizado mesmo com total igual, data inválida e rollback de diagnóstico, itens e situação.
+
+Nas etapas seguintes, validar interface, persistência MongoDB, contratos REST e sincronização entre os ambientes.

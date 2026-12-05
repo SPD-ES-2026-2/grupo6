@@ -48,4 +48,10 @@ Os relatórios Surefire registraram 25 testes unitários e 20 testes de integra�
 
 ## Etapa 07 — Camada de serviços
 
-Aguardando autorização. A próxima etapa coordenará os casos de uso, a aprovação do orçamento e o tratamento de falhas para apresentação.
+Camada de serviços do Desktop implementada para RF01 a RF12, com cadastros, atendimento e histórico. A aprovação compara o orçamento apresentado à composição persistida e inicia a manutenção. A integração futura poderá publicar alterações somente após a confirmação da transação externa.
+
+O cenário completo chegou a ENTREGUE em SQLite temporário. Após reabrir o banco, estavam presentes o diagnóstico, dois itens, os preços históricos e o total de R$ 101,00. As três validações Maven com Java 21 passaram, com 57 testes aprovados por execução. São 25 unitários de domínio e mapeamento, 20 de integração SQLite, quatro unitários dos serviços e oito de integração dos serviços.
+
+## Etapa 08 — Interface JavaFX
+
+Aguardando autorização para conectar as telas e os controllers aos serviços do Desktop.

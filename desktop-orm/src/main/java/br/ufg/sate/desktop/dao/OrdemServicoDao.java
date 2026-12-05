@@ -182,11 +182,8 @@ public final class OrdemServicoDao extends DaoBase<OrdemServico> {
     void exigirComposicaoEditavel(UUID ordemId) throws SQLException {
         var ordem = buscarPorId(ordemId);
         // A FK rejeita novas associações a ordens inexistentes.
-        if (ordem.isPresent()) {
-            var status = ordem.get().getStatus();
-            if (status == StatusOrdemServico.ENTREGUE || status == StatusOrdemServico.CANCELADA) {
-                throw new SQLException("A composição de uma ordem encerrada não pode ser alterada.");
-            }
+        if (ordem.isPresent() && !ordem.get().getStatus().permiteEditarComposicao()) {
+            throw new SQLException("A composição está bloqueada após a aprovação ou o encerramento.");
         }
     }
 
