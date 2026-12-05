@@ -1,0 +1,83 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName SansSerif
+skinparam shadowing false
+skinparam backgroundColor white
+title SATE — Modelo de domínio
+hide circle
+class Cliente {
+  id : UUID
+  nome : String
+  cpf : String
+  telefone : String
+  email : String
+}
+class Equipamento {
+  id : UUID
+  tipo : String
+  marca : String
+  modelo : String
+  numeroSerie : String
+  cliente : Cliente
+}
+class Tecnico {
+  id : UUID
+  nome : String
+  especialidade : String
+  telefone : String
+  email : String
+}
+class OrdemServico {
+  id : UUID
+  equipamento : Equipamento
+  tecnico : Tecnico [0..1]
+  dataAbertura : Instant
+  dataConclusao : Instant [0..1]
+  descricaoProblema : String
+  status : StatusOrdemServico
+  valorTotal : BigDecimal
+  --
+  calcularValorTotal() : BigDecimal
+  atribuirTecnico(Tecnico)
+  adicionarItem(ItemOrdemServico)
+  registrarDiagnostico(Diagnostico)
+  alterarStatus(StatusOrdemServico)
+}
+class Diagnostico {
+  id : UUID
+  ordemServico : OrdemServico
+  descricao : String
+  dataDiagnostico : Instant
+}
+class Servico {
+  id : UUID
+  nome : String
+  descricao : String
+  valorBase : BigDecimal
+}
+class ItemOrdemServico {
+  id : UUID
+  ordemServico : OrdemServico
+  servico : Servico
+  quantidade : int
+  valorUnitario : BigDecimal
+  --
+  calcularSubtotal() : BigDecimal
+}
+enum StatusOrdemServico {
+  ABERTA
+  EM_DIAGNOSTICO
+  AGUARDANDO_APROVACAO
+  EM_MANUTENCAO
+  CONCLUIDA
+  ENTREGUE
+  CANCELADA
+}
+Cliente "1" -- "0..*" Equipamento
+Equipamento "1" -- "0..*" OrdemServico
+Tecnico "0..1" -- "0..*" OrdemServico
+OrdemServico "1" *-- "0..1" Diagnostico
+OrdemServico "1" *-- "0..*" ItemOrdemServico
+Servico "1" -- "0..*" ItemOrdemServico
+OrdemServico ..> StatusOrdemServico
+@enduml
