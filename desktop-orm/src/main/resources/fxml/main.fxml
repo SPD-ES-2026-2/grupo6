@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="br.ufg.sate.desktop.controller.PrincipalController">
+    <fx:define><ToggleGroup fx:id="menu"/></fx:define>
+    <left>
+        <VBox styleClass="sidebar" spacing="5" prefWidth="225">
+            <VBox styleClass="marca" spacing="5">
+                <Label text="SATE" styleClass="marca-titulo"/>
+                <Label text="Sistema de Assistência Técnica de Equipamentos" wrapText="true" styleClass="marca-subtitulo"/>
+            </VBox>
+            <ToggleButton fx:id="dashboard" text="Visão geral" toggleGroup="$menu" styleClass="nav" maxWidth="Infinity"/>
+            <ToggleButton fx:id="clientes" text="Clientes" toggleGroup="$menu" styleClass="nav" maxWidth="Infinity"/>
+            <ToggleButton fx:id="equipamentos" text="Equipamentos" toggleGroup="$menu" styleClass="nav" maxWidth="Infinity"/>
+            <ToggleButton fx:id="tecnicos" text="Técnicos" toggleGroup="$menu" styleClass="nav" maxWidth="Infinity"/>
+            <ToggleButton fx:id="catalogo" text="Serviços" toggleGroup="$menu" styleClass="nav" maxWidth="Infinity"/>
+            <ToggleButton fx:id="ordens" text="Ordens de serviço" toggleGroup="$menu" styleClass="nav" maxWidth="Infinity"/>
+            <ToggleButton fx:id="historico" text="Histórico de manutenção" toggleGroup="$menu" styleClass="nav" maxWidth="Infinity"/>
+        </VBox>
+    </left>
+    <center>
+        <BorderPane>
+            <top><HBox styleClass="cabecalho" alignment="CENTER_LEFT"><Label fx:id="titulo" styleClass="titulo"/></HBox></top>
+            <center><StackPane fx:id="conteudo"/></center>
+        </BorderPane>
+    </center>
+</BorderPane>

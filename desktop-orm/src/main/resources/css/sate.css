@@ -1,0 +1,42 @@
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+    -fx-background-color: #F1F4F8;
+    -fx-text-base-color: #243750;
+    -fx-accent: #3278B5;
+    -fx-focus-color: #3278B5;
+}
+.label { -fx-text-fill: #243750; }
+.sidebar { -fx-background-color: #14243B; -fx-padding: 20 13; }
+.marca { -fx-padding: 8 10 23 10; }
+.marca-titulo { -fx-text-fill: white; -fx-font-size: 29px; -fx-font-weight: bold; }
+.marca-subtitulo { -fx-text-fill: #cfdaea; -fx-font-size: 13px; }
+.nav { -fx-background-color: transparent; -fx-text-fill: #e3ecf6; -fx-alignment: center-left; -fx-padding: 12; -fx-background-radius: 7; }
+.nav:hover { -fx-background-color: #1B2E47; }
+.nav:selected { -fx-background-color: #255b8a; -fx-text-fill: white; -fx-font-weight: bold; }
+.cabecalho { -fx-background-color: white; -fx-border-color: transparent transparent #dbe3ed transparent; -fx-padding: 16 23; }
+.titulo { -fx-font-size: 24px; -fx-font-weight: bold; }
+.pagina { -fx-padding: 19 23; -fx-background-color: #F1F4F8; }
+.cartao { -fx-background-color: white; -fx-background-radius: 9; -fx-border-color: #dbe3ed; -fx-border-radius: 9; -fx-padding: 15; }
+.secao { -fx-font-size: 16px; -fx-font-weight: bold; }
+.mutado { -fx-text-fill: #52647d; }
+.metrica { -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #225e92; }
+.sucesso { -fx-text-fill: #166534; -fx-font-weight: bold; }
+.alerta { -fx-text-fill: #944e10; -fx-font-weight: bold; }
+.button { -fx-padding: 8 13; -fx-background-radius: 6; -fx-cursor: hand; }
+.button.primary { -fx-background-color: #286da5; -fx-text-fill: white; -fx-font-weight: bold; }
+.button.primary:hover { -fx-background-color: #215c8d; }
+.button.danger { -fx-text-fill: #991b1b; -fx-background-color: #fee7e7; }
+.table-view { -fx-background-color: white; -fx-border-color: #dbe3ed; -fx-border-radius: 7; -fx-background-radius: 7; }
+.table-view .column-header-background, .table-view .column-header, .table-view .filler { -fx-background-color: #eaf0f7; }
+.table-view .column-header { -fx-padding: 8 5; }
+.table-view .column-header .label { -fx-alignment: center-left; }
+.table-row-cell { -fx-cell-size: 35px; }
+.table-row-cell:selected { -fx-background-color: #d7e9fa; }
+.table-row-cell:selected .table-cell { -fx-text-fill: #14243B; }
+.status { -fx-background-radius: 12; -fx-padding: 3 8; -fx-background-color: #e1edfb; -fx-text-fill: #18466f; }
+.status-aguardando_aprovacao { -fx-background-color: #fff0cf; -fx-text-fill: #7c460d; }
+.status-cancelada { -fx-background-color: #fee7e7; -fx-text-fill: #991b1b; }
+.status-entregue, .status-concluida { -fx-background-color: #ddf3e6; -fx-text-fill: #166534; }
+.scroll-pane, .scroll-pane > .viewport { -fx-background-color: #F1F4F8; }
+.text-input, .combo-box { -fx-background-radius: 5; }

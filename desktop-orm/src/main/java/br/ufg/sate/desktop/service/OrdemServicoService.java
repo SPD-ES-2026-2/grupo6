@@ -56,6 +56,15 @@ public final class OrdemServicoService {
         return abrir(UUID.randomUUID(), equipamentoId, descricaoProblema);
     }
 
+    /** Abre e, quando solicitado, atribui o técnico na mesma transação. */
+    public OrdemServico abrir(UUID equipamentoId, String descricaoProblema, UUID tecnicoId) {
+        return Operacoes.transacao(fonte, () -> {
+            var ordem = abrir(equipamentoId, descricaoProblema);
+            return tecnicoId == null ? ordem : atribuirTecnico(ordem.getId(), tecnicoId);
+        });
+    }
+
+
     /** Abre uma ordem preservando um UUID previamente atribuído. */
     public OrdemServico abrir(UUID ordemId, UUID equipamentoId, String descricaoProblema) {
         return Operacoes.transacao(fonte, () -> {

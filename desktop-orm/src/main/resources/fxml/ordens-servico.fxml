@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="br.ufg.sate.desktop.controller.OrdensController" styleClass="pagina" spacing="12">
+    <TitledPane fx:id="formulario" text="Abrir nova ordem" expanded="false" animated="false">
+        <VBox styleClass="cartao" spacing="8">
+            <FlowPane hgap="9" vgap="7">
+                <ComboBox fx:id="clienteNovo" promptText="Cliente" accessibleText="Cliente da nova ordem" prefWidth="180"/>
+                <ComboBox fx:id="equipamentoNovo" promptText="Equipamento" accessibleText="Equipamento da nova ordem" prefWidth="230"/>
+                <ComboBox fx:id="tecnicoNovo" promptText="Técnico (opcional)" accessibleText="Técnico da nova ordem" prefWidth="180"/>
+            </FlowPane>
+            <TextArea fx:id="problema" promptText="Descreva o problema" accessibleText="Descrição do problema" prefRowCount="2" wrapText="true"/>
+            <Button text="Abrir ordem" onAction="#abrirOrdem" styleClass="primary"/>
+        </VBox>
+    </TitledPane>
+    <FlowPane hgap="8" vgap="7">
+        <ComboBox fx:id="clienteFiltro" promptText="Cliente" accessibleText="Filtrar por cliente" prefWidth="147"/>
+        <ComboBox fx:id="equipamentoFiltro" promptText="Equipamento" accessibleText="Filtrar por equipamento" prefWidth="166"/>
+        <ComboBox fx:id="tecnicoFiltro" promptText="Técnico" accessibleText="Filtrar por técnico" prefWidth="145"/>
+        <ComboBox fx:id="statusFiltro" promptText="Status" accessibleText="Filtrar por status" prefWidth="159"/>
+        <Button text="Filtrar" onAction="#filtrar"/>
+        <Button text="Limpar" onAction="#limpar"/>
+    </FlowPane>
+    <TableView fx:id="tabela" VBox.vgrow="ALWAYS" accessibleText="Tabela de ordens"/>
+    <HBox alignment="CENTER_LEFT" spacing="9">
+        <Label fx:id="mensagem" styleClass="sucesso"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="detalhesBotao" text="Abrir detalhes" styleClass="primary" onAction="#detalhes"/>
+    </HBox>
+</VBox>

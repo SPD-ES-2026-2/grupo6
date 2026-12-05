@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="br.ufg.sate.desktop.controller.HistoricoController" styleClass="pagina" spacing="12">
+    <FlowPane hgap="9" vgap="7">
+        <ComboBox fx:id="cliente" accessibleText="Cliente do histórico" promptText="Selecione o cliente" prefWidth="215"/>
+        <ComboBox fx:id="equipamento" accessibleText="Equipamento do histórico" promptText="Selecione o equipamento" prefWidth="280"/>
+        <Button text="Consultar histórico" onAction="#consultar" styleClass="primary"/>
+    </FlowPane>
+    <TableView fx:id="tabela" VBox.vgrow="ALWAYS" accessibleText="Histórico do equipamento"/>
+    <HBox alignment="CENTER_RIGHT">
+        <Button fx:id="detalhesBotao" text="Abrir detalhes" onAction="#detalhes"/>
+    </HBox>
+</VBox>

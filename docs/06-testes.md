@@ -43,4 +43,38 @@ Os 45 testes anteriores foram preservados. A etapa 07 acrescentou quatro testes 
 
 `mvn clean test`, `mvn -pl desktop-orm -am clean test` e `mvn clean package` passaram com Java 21. O cenário completo chegou a `ENTREGUE`. Após reabrir o banco, o teste confirmou UUID, associações, diagnóstico, dois itens, preço histórico, total de R$ 101,00, data de conclusão e presença no histórico. Os demais testes cobrem duplicidades, exclusões impedidas, cancelamento, tentativas de saltos de estado, bloqueio após aprovação, orçamento desatualizado mesmo com total igual, data inválida e rollback de diagnóstico, itens e situação.
 
-Nas etapas seguintes, validar interface, persistência MongoDB, contratos REST e sincronização entre os ambientes.
+## Resultado da etapa 08
+
+O Surefire preservou os 57 testes anteriores e passou a executar 62 testes por comando Maven. Os cinco novos testes verificam formatação monetária, conversão estrita, data, rótulos e ações por estado, além do rollback na abertura com técnico inválido.
+
+| Categoria | Executados | Falhas | Erros | Ignorados |
+| --- | ---: | ---: | ---: | ---: |
+| Unitários de domínio, conversores e mapeamento | 25 | 0 | 0 | 0 |
+| Integração da persistência SQLite | 20 | 0 | 0 | 0 |
+| Unitários de serviços | 4 | 0 | 0 | 0 |
+| Integração de serviços, incluindo abertura pelo Desktop | 9 | 0 | 0 | 0 |
+| Unitários de apresentação | 4 | 0 | 0 | 0 |
+| **Total por execução** | **62** | **0** | **0** | **0** |
+
+`mvn clean test`, `mvn -pl desktop-orm -am clean test` e `mvn clean package` passaram com Java 21. A aplicação foi iniciada com `mvn -pl desktop-orm "-Dsate.db.path=$db" javafx:run` em um arquivo temporário. A inspeção direta conferiu a janela, o painel vazio, o menu lateral e a navegação até Clientes.
+
+### Verificação gráfica separada
+
+`VerificacaoGrafica` é um roteiro optativo executado fora do Surefire. Em janela real, ele aciona os controles JavaFX e abre todos os FXMLs. Conferiu validação do cadastro vazio, persistência de cliente, equipamento, técnico e dois serviços, abertura e atribuição, diagnóstico, composição, divergência do orçamento após edição, confirmação de aprovação, conclusão, entrega e consulta no histórico em modo de leitura. Após fechar e reabrir a aplicação no mesmo arquivo temporário, verificou estado Entregue, diagnóstico, data de conclusão e total de R$ 101,00. As [dez capturas](07-guia-usuario-desktop.md#recursos-e-registros-de-verificação) foram obtidas nesse roteiro gráfico. O roteiro automatizado complementa a inspeção manual, que se limitou à inicialização e à navegação até Clientes.
+
+Para repetir a verificação gráfica no Windows, execute na raiz em uma sessão com desktop disponível:
+
+```powershell
+$dir = Join-Path $env:TEMP ("sate-grafico-" + [Guid]::NewGuid())
+New-Item -ItemType Directory -Path $dir | Out-Null
+mvn -pl desktop-orm test-compile dependency:build-classpath "-Dmdep.outputFile=$dir\classpath.txt"
+if ($LASTEXITCODE) { throw "Falha na preparação do classpath." }
+$deps = (Get-Content "$dir\classpath.txt" -Raw).Trim() -split ';'
+$mods = ($deps | Where-Object { $_ -match '[\\/]org[\\/]openjfx[\\/].*-win\.jar$' }) -join ';'
+$cp = ($deps | Where-Object { $_ -notmatch '[\\/]org[\\/]openjfx[\\/]' }) -join ';'
+java --module-path $mods --add-modules javafx.controls,javafx.fxml  `
+  -cp "desktop-orm/target/classes;desktop-orm/target/test-classes;$cp" `
+  br.ufg.sate.desktop.app.VerificacaoGrafica "$dir\demo.db" "$dir\capturas"
+```
+
+O roteiro só aceita um caminho de banco que ainda não exista. As capturas permanecem na pasta indicada.
