@@ -84,8 +84,63 @@ try (var banco = new DatabaseManager()) {
 
 `emTransacao` usa o `TransactionManager` da ORMLite na mesma fonte de todas as operações. Uma falha que escapa do bloco cancela a unidade de trabalho e mantém a causa. Uma falha de uma operação aninhada pode ser tratada dentro da transação externa depois de desfazer aquela operação. Para regras que coordenam mais de um DAO, delimite a unidade completa no serviço.
 
+## Camada de serviços
+
+O pacote `br.ufg.sate.desktop.service` recebe a mesma `ConnectionSource` por construtor e usa os DAOs existentes. `OrdemServicoService` também aceita um `Clock`, com UTC como padrão. A entidade mantém as invariantes. O serviço coordena o caso de uso, e o DAO consulta e persiste os dados.
+
+| Serviço | Métodos relevantes |
+| --- | --- |
+| `ClienteService` | `cadastrar`, `atualizar`, `excluir`, `buscarPorId`, `buscarPorCpf`, `buscarPorNome`, `listar`. Normaliza o CPF e consulta existência. A unicidade do SQLite é a garantia definitiva. |
+| `EquipamentoService` | CRUD, `listarPorCliente` e `buscarPorNumeroSerie`. Exige cliente existente e permite números de série repetidos. A transferência é permitida até a abertura da primeira ordem. Depois disso, a propriedade fica vinculada ao histórico. |
+| `TecnicoService` | CRUD e buscas por nome e especialidade. Protege técnicos referenciados. |
+| `ServicoService` | CRUD, busca por nome e atualização de descrição e valor-base. O valor unitário contratado permanece no item. |
+| `OrdemServicoService` | Abertura, atribuição de técnico, diagnóstico, itens, orçamento, aprovação, conclusão, entrega, cancelamento, histórico por equipamento e filtros por cliente, equipamento, técnico e situação. |
+
+Os cadastros geram UUID ou aceitam a identidade fornecida. A atualização preserva o UUID. Buscas individuais retornam `Optional` e listagens vazias retornam listas sem resultados. Buscas simples e listagens de equipamento ou ordem podem conter referências apenas com UUID. `buscarCompleta` carrega equipamento, cliente, técnico, diagnóstico, serviços e itens. `consultarValorTotal` retorna o total persistido, e `consultarItens` carrega a composição.
+
+### Orçamento e ciclo de atendimento
+
+O diagnóstico é opcional e único. Pode ser registrado após o início do diagnóstico ou ajustado enquanto a ordem aguarda aprovação. Um orçamento pode ter total zero ou composição vazia, conforme as cardinalidades aprovadas. A carga completa do DAO confere a soma dos itens. Os métodos de serviço nunca recebem um valor total para gravar.
+
+`apresentarOrcamento` muda a ordem para `AGUARDANDO_APROVACAO` e retorna um `OrcamentoApresentado` imutável. `consultarOrcamento` recupera a versão vigente para reapresentação. O atendente chama `aprovarOrcamento` com o orçamento autorizado pelo cliente. Na mesma transação, o serviço compara diagnóstico, itens, quantidades, preços e total com o conteúdo persistido. Uma divergência exige reapresentação, mesmo quando o total não mudou. A aprovação inicia `EM_MANUTENCAO` e encerra a edição da composição no domínio e nos DAOs.
+
+O avanço de estado representa a aprovação. O esquema atual não armazena identidade do aprovador nem trilha separada de auditoria. Conclusão registra a data e a compara com a abertura. Cancelamento é permitido até a manutenção e preserva o histórico.
+
+### Transações e erros
+
+Os DAOs compartilham uma fonte. O DAO de itens grava os itens e o total na mesma transação. As operações da ordem retornam a versão recarregada e lançam exceção se a transação falhar. Se o chamador agrupar várias operações, a confirmação final depende da transação externa.
+
+`ServicoException` diferencia validação, registro ausente, duplicidade, regra de negócio e falha de persistência. A tradução usa códigos SQLite em vez de mensagens do driver. A interface deverá apresentar a mensagem pública. A causa original fica disponível para diagnóstico e pode conter detalhes técnicos sensíveis. A futura publicação de eventos pode ser ligada à confirmação da transação externa após cadastros e mudanças de atendimento.
+
+### Exemplo
+
+```java
+try (var banco = new DatabaseManager()) {
+    var ordens = new OrdemServicoService(banco.connectionSource());
+    var ordem = ordens.abrir(equipamentoId, "Aquecimento");
+    ordens.atribuirTecnico(ordem.getId(), tecnicoId);
+    ordens.iniciarDiagnostico(ordem.getId());
+    ordens.registrarDiagnostico(ordem.getId(), "Falha no componente");
+    ordens.adicionarServico(ordem.getId(), servicoId, 1);
+    var apresentado = ordens.apresentarOrcamento(ordem.getId());
+    // Após exibir o orçamento e obter a autorização do cliente:
+    ordens.aprovarOrcamento(apresentado);
+    ordens.concluirManutencao(ordem.getId());
+    ordens.entregarEquipamento(ordem.getId());
+}
+```
+
+### Rastreabilidade
+
+| Requisitos | Implementação e regras de negócio |
+| --- | --- |
+| RF01–RF04 | Cadastros, consultas, atualizações e proteção de vínculos. RN01–RN02, RN06, RN09, RN11–RN12 e RN18–RN19. |
+| RF05–RF07 | Abertura, técnico opcional e diagnóstico único. RN03–RN07 e RN19. |
+| RF08–RF10 | Itens, preços e total, orçamento e estados do atendimento. RN08–RN17. |
+| RF11–RF12 | Histórico do equipamento e filtros por cliente, técnico e situação. RN03–RN06 e RN18. |
+
+RF01 a RF12 estão implementados na camada de serviços. A interface JavaFX ainda deverá entregá-los ao usuário. RF13 a RF27 permanecem nas etapas da API e da integração.
+
 ## Próximas etapas
 
-A camada de serviços coordenará os casos de uso, incluindo autorização e aprovação do orçamento, tratamento de erros para apresentação e concorrência entre diferentes sessões de usuário. As etapas seguintes configurarão a execução JavaFX e Spring Boot, além de adicionar JavaDoc de uso e exemplos HTTP. A integração entre aplicações permanece reservada para a segunda entrega.
-
-Referências. [Manual ORMLite 6.1](https://ormlite.com/javadoc/ormlite-core/doc-files/ormlite.html) · [SQLite STRICT](https://www.sqlite.org/stricttables.html) · [Chaves estrangeiras SQLite](https://www.sqlite.org/foreignkeys.html)
+Conectar os controllers e as telas JavaFX aos serviços na etapa 08. A API Spring Boot e a integração permanecem nas etapas previstas.

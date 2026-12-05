@@ -21,7 +21,7 @@ O SATE organiza o atendimento de equipamentos eletrônicos desde a entrada até 
 - Git para versionamento.
 - Docker com Compose para os serviços de infraestrutura quando forem configurados. PlantUML 1.2025.4 gera os diagramas da modelagem.
 
-Na raiz do repositório, execute `mvn validate`, `mvn clean test` e `mvn dependency:tree`. O módulo Desktop ORM contém as entidades, os conversores, o esquema SQLite e os DAOs. O banco local padrão é `data/sate.db`. Os testes de integração usam bancos temporários. A API ODM mantém a estrutura e as dependências iniciais. Consulte a documentação de código para o estado das próximas etapas.
+Na raiz do repositório, execute `mvn validate`, `mvn clean test` e `mvn dependency:tree`. O módulo Desktop ORM contém as entidades, os conversores, o esquema SQLite, os DAOs e os serviços de cadastro e atendimento. O banco local padrão é `data/sate.db`. Os testes de integração usam bancos temporários. A API ODM mantém a estrutura e as dependências iniciais. Consulte a documentação de código para o estado das próximas etapas.
 
 ## Documentação
 
