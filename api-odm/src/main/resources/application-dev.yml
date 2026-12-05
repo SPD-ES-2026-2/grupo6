@@ -1,0 +1,3 @@
+logging:
+  level:
+    br.ufg.sate.api: INFO
