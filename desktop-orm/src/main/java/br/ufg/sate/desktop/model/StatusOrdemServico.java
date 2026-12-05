@@ -29,6 +29,14 @@ public enum StatusOrdemServico {
         };
     }
 
+    /** A composição permanece editável somente antes da aprovação ou do encerramento. */
+    public boolean permiteEditarComposicao() {
+        return switch (this) {
+            case ABERTA, EM_DIAGNOSTICO, AGUARDANDO_APROVACAO -> true;
+            case EM_MANUTENCAO, CONCLUIDA, ENTREGUE, CANCELADA -> false;
+        };
+    }
+
     boolean terminal() {
         return this == ENTREGUE || this == CANCELADA;
     }

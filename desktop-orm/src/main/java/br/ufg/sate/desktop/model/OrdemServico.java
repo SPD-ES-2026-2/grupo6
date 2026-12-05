@@ -143,7 +143,7 @@ public final class OrdemServico extends Entidade {
 
     /** Associa um item da própria ordem e atualiza o total sem arredondar. */
     public void adicionarItem(ItemOrdemServico item) {
-        exigirOrdemEditavel();
+        exigirComposicaoEditavel();
         exigirComposicaoCarregada();
         validarVinculo(referencia(item, "item").getOrdemServico());
         if (itens.contains(item)) {
@@ -162,7 +162,7 @@ public final class OrdemServico extends Entidade {
 
     /** Registra o único diagnóstico permitido para esta ordem. */
     public void registrarDiagnostico(Diagnostico diagnostico) {
-        exigirOrdemEditavel();
+        exigirComposicaoEditavel();
         exigirComposicaoCarregada();
         if (this.diagnostico != null) {
             throw new IllegalStateException("A ordem já possui diagnóstico.");
@@ -207,6 +207,12 @@ public final class OrdemServico extends Entidade {
     private void exigirOrdemEditavel() {
         if (status.terminal()) {
             throw new IllegalStateException("A ordem entregue ou cancelada está encerrada.");
+        }
+    }
+
+    private void exigirComposicaoEditavel() {
+        if (!status.permiteEditarComposicao()) {
+            throw new IllegalStateException("A composição está bloqueada após a aprovação ou o encerramento.");
         }
     }
 
