@@ -5,7 +5,7 @@ Proposta de backlog local. Os identificadores são referências de planejamento 
 | ID | Título | Descrição | Critério de aceitação | Depende de | Responsável | Prazo | Situação |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | T01 | Organizar o repositório | Preparar a estrutura, o build e as exclusões do Git. | Reator reconhece desktop e API, e os comandos Maven definidos passam. | — | A definir | A definir | Preparada na branch |
-| T02 | Documentar os requisitos | Consolidar responsabilidades, regras e escopo. | Requisitos por módulo e RN01–RN20 documentados, com a fonte dos RF e RNF numerados incorporada quando disponível. | T01 | A definir | A definir | Parcial |
+| T02 | Documentar os requisitos | Consolidar responsabilidades, regras e escopo. | RF01–RF27, RNF01–RNF14 e RN01–RN20 documentados. Os requisitos funcionais e não funcionais estão associados às tarefas. | T01 | A definir | A definir | Documentada na branch |
 | T03 | Elaborar a modelagem UML | Modelar domínio, componentes, sequências e estados. | Cinco diagramas PlantUML revisados, com cardinalidades e transições consistentes. | T02 | A definir | A definir | A fazer |
 | T04 | Implementar as entidades ORM | Mapear as sete entidades com ORMLite. | Atributos, associações e identidade coerentes com o UML. | T03 | A definir | A definir | A fazer |
 | T05 | Configurar a persistência SQLite | Definir conexão, criação do esquema e integridade referencial. | Banco local inicializa e vínculos e restrições podem ser verificados. | T04 | A definir | A definir | A fazer |
@@ -22,3 +22,7 @@ Proposta de backlog local. Os identificadores são referências de planejamento 
 | T16 | Implementar o integrador Redis | Estudar a referência docente e sincronizar eventos por Redis Pub/Sub e Lettuce. | Eventos de inclusão, atualização e exclusão convergem sem duplicidade ou republicação circular, com falhas registradas. | T15 | A definir | A definir | A fazer |
 | T17 | Implementar testes de integração | Validar persistência real, endpoints e sincronização. | Cenários de CRUD, idempotência e sincronização possuem resultados registrados. | T16 | A definir | A definir | A fazer |
 | T18 | Preparar a entrega final | Validar documentação, aplicações e integrador. | Execução reproduzível e evidências consolidadas na entrega. | T17 | A definir | A definir | A fazer |
+
+## Rastreabilidade
+
+A matriz em [Requisitos](requisitos.md) indica as tarefas associadas a cada RF e RNF. As associações orientam a implementação e a verificação do escopo.

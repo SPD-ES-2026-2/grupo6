@@ -2,7 +2,7 @@
 
 ## Etapa 01 — Escopo e requisitos
 
-Escopo preliminar definido para o sistema de assistência técnica. A documentação preserva as responsabilidades dos módulos, as sete entidades e as regras RN01 a RN20. Os enunciados numerados RF01 a RF27 e RNF01 a RNF14 aguardam a fonte original.
+Escopo preliminar definido para o sistema de assistência técnica. A documentação preserva as responsabilidades dos módulos, as sete entidades e as regras RN01 a RN20. Os enunciados RF01 a RF27 e RNF01 a RNF14 foram incorporados na etapa 03.2.
 
 ## Etapa 02 — Ambiente de desenvolvimento
 
@@ -18,6 +18,10 @@ O repositório oficial é [SPD-ES-2026-2/grupo6](https://github.com/SPD-ES-2026-
 - `mvn validate`, `mvn clean test` e `mvn dependency:tree` concluíram com êxito no reator. Os módulos estão vazios e nenhum teste de aplicação foi executado.
 - Publicação da branch sujeita à confirmação de acesso de escrita. A revisão e a integração na `main` seguem o fluxo do grupo.
 
+### Etapa 03.2 — Complementação dos requisitos
+
+Os 27 requisitos funcionais e os 14 requisitos não funcionais fornecidos foram documentados e associados às tarefas do backlog. A tarefa T02 foi atualizada, com responsáveis e prazos a definir.
+
 ## Etapa 04 — Modelagem UML
 
-Aguardando autorização. Pendentes os diagramas PlantUML, as decisões finais de modelagem e a confirmação dos requisitos numerados. A implementação das aplicações e os testes ocorrerão nas etapas previstas no backlog.
+Aguardando autorização. Pendentes os diagramas PlantUML e as decisões finais de modelagem. A implementação das aplicações e os testes ocorrerão nas etapas previstas no backlog.
