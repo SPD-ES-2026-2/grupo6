@@ -14,4 +14,4 @@ Um sistema que mantenha as relações entre os registros permite recuperar o his
 
 ## Proposta de solução
 
-O SATE terá uma aplicação desktop para os funcionários, uma API REST para solicitação e acompanhamento e, na segunda entrega acadêmica, um integrador de eventos. O desktop persistirá dados em SQLite por ORMLite e a API usará MongoDB por Spring Data MongoDB.
+Na primeira entrega, o SATE disponibiliza o Desktop para a operação interna e a API REST para solicitação e acompanhamento. O Desktop usa SQLite por ORMLite e a API usa MongoDB por Spring Data MongoDB. O integrador de eventos fica para a segunda entrega acadêmica.

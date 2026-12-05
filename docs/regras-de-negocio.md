@@ -31,4 +31,4 @@ O cancelamento é permitido em `ABERTA`, `EM_DIAGNOSTICO` e `AGUARDANDO_APROVACA
 
 ## Persistência e integração
 
-`ItemOrdemServico` materializa o vínculo N:M entre ordem e serviço e preserva quantidade e valor unitário com `BigDecimal`. A integridade referencial, a unicidade do diagnóstico por ordem e as restrições de domínio devem ser reforçadas na persistência quando possível. UUID é candidato a identificador global. A decisão final e a estratégia de idempotência serão documentadas nas etapas previstas.
+`ItemOrdemServico` materializa o vínculo N:M entre ordem e serviço e preserva quantidade e valor unitário com `BigDecimal`. A integridade referencial, a unicidade do diagnóstico por ordem e as restrições de domínio devem ser reforçadas na persistência quando possível. O identificador global é um UUID canônico. Sua preservação está validada nas duas bases independentes. A idempotência de eventos será implementada na segunda entrega.
