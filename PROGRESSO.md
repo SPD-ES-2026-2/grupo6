@@ -40,4 +40,12 @@ Validação em Java 21 com `mvn clean test`, `mvn -pl desktop-orm -am clean test
 
 ## Etapa 06 — Persistência SQLite
 
-Aguardando autorização. Pendentes a criação do esquema, o gerenciador de conexões e a validação de chaves estrangeiras, índices, restrições e transações em SQLite.
+Persistência SQLite implementada. O gerenciador reutiliza uma conexão por instância. O esquema SQL v1 cria sete tabelas estritas, declara restrições e índices e preserva arquivos existentes em reaberturas. O banco de desenvolvimento padrão é `data/sate.db`.
+
+Os sete DAOs implementam CRUD e consultas previstas, com carga explícita da composição da ordem. Alterações de itens e total compartilham a transação e preservam o preço histórico.
+
+Os relatórios Surefire registraram 25 testes unitários e 20 testes de integração SQLite aprovados, sem falhas, erros ou ignorados. `mvn clean test`, `mvn -pl desktop-orm -am clean test` e `mvn clean package` passaram com Java 21.
+
+## Etapa 07 — Camada de serviços
+
+Aguardando autorização. A próxima etapa coordenará os casos de uso, a aprovação do orçamento e o tratamento de falhas para apresentação.
