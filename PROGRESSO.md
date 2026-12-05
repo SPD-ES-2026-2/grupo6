@@ -1,0 +1,27 @@
+# Progresso do SATE
+
+## Etapa 01 — Escopo e requisitos
+
+Escopo preliminar definido para o sistema de assistência técnica. A documentação preserva as responsabilidades dos módulos, as sete entidades e as regras RN01 a RN20. Os enunciados RF01 a RF27 e RNF01 a RNF14 foram incorporados na etapa 03.2.
+
+## Etapa 02 — Ambiente de desenvolvimento
+
+Concluída em 05/12/2026. JDK Temurin 21.0.13.1, Maven 3.9.16 e Git 2.55.0 validados. VS Code preparado com extensões Java e Spring Boot. WSL 3.0.5.0 operou no modo WSL 2, com Docker Desktop 4.94.0, Engine 29.8.2 e Compose 5.5.1. O teste de infraestrutura `docker run --rm hello-world` encerrou com código 0.
+
+## Etapa 03 — Organização do repositório
+
+O repositório oficial é [SPD-ES-2026-2/grupo6](https://github.com/SPD-ES-2026-2/grupo6). A branch `main` é a referência da entrega acadêmica. A organização inicial foi preparada em `chore/estrutura-inicial-sate` a partir de `origin/main`, preservando o commit inicial.
+
+- Maven multimódulo com Java 21 e UTF-8. O desktop usará JavaFX, ORMLite e SQLite. A API usa o BOM do Spring Boot para gerenciar as dependências de Web, MongoDB, validação e testes.
+- Integrador reservado para a segunda entrega acadêmica. A modelagem deverá avaliar UUID como identificador global e justificar o uso de referências e documentos incorporados no MongoDB.
+- Estrutura, documentação acadêmica e backlog registrados no repositório.
+- `mvn validate`, `mvn clean test` e `mvn dependency:tree` concluíram com êxito no reator. Os módulos estão vazios e nenhum teste de aplicação foi executado.
+- Publicação da branch sujeita à confirmação de acesso de escrita. A revisão e a integração na `main` seguem o fluxo do grupo.
+
+### Etapa 03.2 — Complementação dos requisitos
+
+Os 27 requisitos funcionais e os 14 requisitos não funcionais fornecidos foram documentados e associados às tarefas do backlog. A tarefa T02 foi atualizada, com responsáveis e prazos a definir.
+
+## Etapa 04 — Modelagem UML
+
+Aguardando autorização. Pendentes os diagramas PlantUML e as decisões finais de modelagem. A implementação das aplicações e os testes ocorrerão nas etapas previstas no backlog.

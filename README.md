@@ -1,2 +1,35 @@
-# grupo6
-Repositório do grupo 6
+# Sistema de Assistência Técnica de Equipamentos (SATE)
+
+Projeto acadêmico do Grupo 6 da disciplina de Persistência de Dados, no curso de Engenharia de Software.
+
+O SATE organiza o atendimento de equipamentos eletrônicos desde a entrada até a entrega. O objetivo é demonstrar persistência relacional e documental, relacionamentos entre entidades e sincronização entre aplicações heterogêneas.
+
+## Arquitetura proposta
+
+| Diretório | Finalidade | Tecnologias |
+| --- | --- | --- |
+| `desktop-orm/` | Operação interna da assistência | JavaFX, MVC, ORMLite, SQLite |
+| `api-odm/` | Solicitação e acompanhamento de atendimentos | Spring Boot, Spring Web, Spring Data MongoDB, Jackson |
+| `integrador/` | Sincronização na segunda entrega acadêmica | Redis Pub/Sub, Lettuce |
+| `docs/` | Documentação acadêmica e espaço para diagramas | Markdown, PlantUML |
+| `relatorios/` | Relatórios acadêmicos | Markdown |
+| `pom.xml` | Build dos dois módulos iniciais | Maven, Java 21 |
+
+## Pré-requisitos
+
+- JDK 21 e Maven 3.9.x para validar a estrutura.
+- Git para versionamento.
+- Docker com Compose para os serviços de infraestrutura quando forem configurados. PlantUML será usado na modelagem.
+
+Na raiz do repositório, execute `mvn validate`, `mvn clean test` e `mvn dependency:tree`. Nesta etapa, os módulos contêm a estrutura de build e dependências, sem classes ou testes de aplicação.
+
+## Documentação
+
+- [Introdução](docs/01-introducao.md)
+- [Planejamento](docs/02-planejamento.md)
+- [Divisão de tarefas](docs/03-divisao-tarefas.md)
+- [Modelagem](docs/04-modelagem.md)
+- [Documentação de código](docs/05-documentacao-codigo.md)
+- [Testes](docs/06-testes.md)
+- [Requisitos](docs/requisitos.md), [regras de negócio](docs/regras-de-negocio.md) e [escopo](docs/escopo.md)
+- [Acompanhamento](PROGRESSO.md)
