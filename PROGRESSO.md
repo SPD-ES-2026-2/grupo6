@@ -54,4 +54,10 @@ O cenário completo chegou a ENTREGUE em SQLite temporário. Após reabrir o ban
 
 ## Etapa 08 — Interface JavaFX
 
-Aguardando autorização para conectar as telas e os controllers aos serviços do Desktop.
+Interface JavaFX implementada para RF01 a RF12. A janela usa FXML, CSS, uma fonte SQLite e os serviços da etapa anterior. Aprovação utiliza a composição exibida e exige nova apresentação após alterações.
+
+O plugin Maven abriu a janela com um banco temporário. A inspeção direta verificou o painel e a navegação até Clientes. O roteiro gráfico optativo executou os formulários até a entrega, reabriu o banco com histórico e total de R$ 101,00 e produziu dez capturas reais com dados fictícios. Os 62 testes Surefire passaram com Java 21.
+
+## Etapa 09 — Configuração da API Spring Boot
+
+Aguardando autorização.

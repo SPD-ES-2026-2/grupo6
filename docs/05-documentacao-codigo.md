@@ -141,6 +141,25 @@ try (var banco = new DatabaseManager()) {
 
 RF01 a RF12 estão implementados na camada de serviços. A interface JavaFX ainda deverá entregá-los ao usuário. RF13 a RF27 permanecem nas etapas da API e da integração.
 
+## Interface desktop JavaFX
+
+A aplicação usa JavaFX 21, FXML e a folha `css/sate.css`, com navegação azul-escura, conteúdo claro e etiquetas de situação. `SateApplication` abre um único `DatabaseManager`, monta `ServicosDesktop` e libera o banco no fechamento. `Navegacao` insere as telas FXML na janela principal e usa `FXMLLoader.controllerFactory` para injetar os serviços e o contexto de navegação nos controllers.
+
+| Pacote | Responsabilidade |
+| --- | --- |
+| `br.ufg.sate.desktop.app` | Entrada JavaFX, serviços compartilhados e navegação. |
+| `br.ufg.sate.desktop.controller` | Eventos das telas, seleção de registros, atualização dos controles e chamadas aos serviços. |
+| `br.ufg.sate.desktop.view` | Projeção das listagens de ordens sem carregar relacionamentos recursivos. |
+| `br.ufg.sate.desktop.util` | Formatos pt-BR, ações visuais por estado, tabelas, seletores e mensagens. |
+
+Os FXMLs `main`, `dashboard`, `clientes`, `equipamentos`, `tecnicos`, `servicos`, `ordens-servico`, `detalhes-ordem-servico` e `historico` ficam em `desktop-orm/src/main/resources/fxml`. A janela tem tamanho inicial de 1220 × 790 e mínimo de 1024 × 700. Os formulários usam rolagem ou quebra de linha quando necessário. Estados, mensagens e datas são exibidos em português brasileiro. A interface formata e ordena moedas e instantes pelos tipos originais. A validação definitiva permanece no domínio e nos serviços.
+
+As operações locais rodam de forma síncrona na JavaFX Application Thread, serializando o uso da conexão física. Ao salvar, a tela recarrega os registros relevantes. Essa solução mantém o fluxo simples e pode bloquear a interface em consultas grandes, especialmente no histórico que carrega a composição de cada ordem do equipamento selecionado. Mensagens de sucesso aparecem na própria tela, e alterações sensíveis ou falhas usam diálogos. O aplicativo reduz o logging de depuração da ORMLite e evita registrar argumentos de cadastro.
+
+A aprovação mantém em memória o `OrcamentoApresentado` exibido. Alterações em diagnóstico ou itens invalidam essa cópia. Em conflito de aprovação, a tela recarrega a ordem e o serviço exige que a composição autorizada corresponda à vigente. A abertura com técnico opcional usa uma sobrecarga transacional do serviço para desfazer a inclusão se a atribuição falhar.
+
+Execute `mvn -pl desktop-orm javafx:run` na raiz ou `mvn javafx:run` no módulo. O plugin JavaFX 0.0.8 usa `SateApplication` como classe principal. O JAR Maven contém código e recursos, enquanto o plugin fornece o runtime JavaFX. Consulte o [guia do usuário](07-guia-usuario-desktop.md) para isolar o banco da demonstração.
+
 ## Próximas etapas
 
-Conectar os controllers e as telas JavaFX aos serviços na etapa 08. A API Spring Boot e a integração permanecem nas etapas previstas.
+A configuração da API Spring Boot, a persistência MongoDB e a integração permanecem nas etapas previstas.
