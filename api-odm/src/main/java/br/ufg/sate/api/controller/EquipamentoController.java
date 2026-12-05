@@ -18,6 +18,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
+/** Expõe cadastro, consulta e histórico do equipamento vinculado ao proprietário. */
 @RestController
 @RequestMapping("/api/v1/equipamentos")
 @Tag(name = "Equipamentos")

@@ -1,11 +1,11 @@
 # Divisão de tarefas
 
-Proposta de backlog local. Os identificadores são referências de planejamento para as dependências. Responsáveis e prazos serão definidos pelo grupo.
+O backlog registra as atividades e suas dependências. Atribuições e prazos sem confirmação permanecem como “A definir”. A autoria observada no Git documenta alterações versionadas.
 
 | ID | Título | Descrição | Critério de aceitação | Depende de | Responsável | Prazo | Situação |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| T01 | Organizar o repositório | Preparar a estrutura, o build e as exclusões do Git. | Reator reconhece desktop e API, e os comandos Maven definidos passam. | — | A definir | A definir | Preparada na branch |
-| T02 | Documentar os requisitos | Consolidar responsabilidades, regras e escopo. | RF01–RF27, RNF01–RNF14 e RN01–RN20 documentados. Os requisitos funcionais e não funcionais estão associados às tarefas. | T01 | A definir | A definir | Documentada na branch |
+| T01 | Organizar o repositório | Preparar a estrutura, o build e as exclusões do Git. | Reator reconhece desktop e API, e os comandos Maven definidos passam. | — | A definir | A definir | Concluída |
+| T02 | Documentar os requisitos | Consolidar responsabilidades, regras e escopo. | RF01–RF27, RNF01–RNF14 e RN01–RN20 documentados. Os requisitos funcionais e não funcionais estão associados às tarefas. | T01 | A definir | A definir | Concluída |
 | T03 | Elaborar a modelagem UML | Modelar domínio, componentes, sequências e estados. | Cinco diagramas UML e o modelo relacional renderizados, com cardinalidades e transições conferidas. Modelo documental registrado. | T02 | A definir | A definir | Concluída |
 | T04 | Implementar as entidades ORM | Mapear as sete entidades com ORMLite. | Atributos, associações e identidade coerentes com o UML, com testes de domínio e do mapeamento. | T03 | A definir | A definir | Concluída |
 | T05 | Configurar a persistência SQLite | Definir conexão, criação do esquema e integridade referencial. | Esquema v1 inicializa e preserva registros. Chaves estrangeiras, índices e restrições verificados em SQLite real. | T04 | A definir | A definir | Concluída |
@@ -18,7 +18,7 @@ Proposta de backlog local. Os identificadores são referências de planejamento 
 | T12 | Implementar os endpoints REST | Expor cadastro e acompanhamento com DTOs e validação. | Rotas, respostas e erros são verificáveis por requisições HTTP. | T11 | A definir | A definir | Concluída |
 | T13 | Implementar testes unitários | Testar domínio e serviços dos módulos. | Suíte executável no Maven com casos válidos, limites e erros. | T07, T12 | A definir | A definir | Concluída |
 | T14 | Documentar instalação e execução | Registrar pré-requisitos, build, configuração e exemplos HTTP. | Instruções reproduzíveis e exemplos conferidos. | T08, T12 | A definir | A definir | Concluída |
-| T15 | Preparar a entrega parcial | Conferir requisitos, testes e documentação antes do ZIP. | Conteúdo aprovado integrado à main e ZIP conferido. | T13, T14 | A definir | A definir | A fazer |
+| T15 | Preparar a entrega parcial | Conferir requisitos, testes e documentação antes do ZIP. | Conteúdo aprovado integrado à main e ZIP conferido. | T13, T14 | A definir | A definir | Preparação técnica concluída. Revisão individual e publicação no fórum pendentes. |
 | T16 | Implementar o integrador Redis | Estudar a referência docente e sincronizar eventos por Redis Pub/Sub e Lettuce. | Eventos de inclusão, atualização e exclusão convergem sem duplicidade ou republicação circular, com falhas registradas. | T15 | A definir | A definir | A fazer |
 | T17 | Implementar testes de integração | Validar persistência real, endpoints e sincronização. | Cenários de CRUD, idempotência e sincronização possuem resultados registrados. | T16 | A definir | A definir | A fazer |
 | T18 | Preparar a entrega final | Validar documentação, aplicações e integrador. | Execução reproduzível e evidências consolidadas na entrega. | T17 | A definir | A definir | A fazer |
@@ -26,3 +26,21 @@ Proposta de backlog local. Os identificadores são referências de planejamento 
 ## Rastreabilidade
 
 A matriz em [Requisitos](requisitos.md) indica as tarefas associadas a cada RF e RNF. As associações orientam a implementação e a verificação do escopo.
+
+## Evidências verificáveis de execução
+
+A auditoria considera a `main` até `4f08f72`, antes das alterações desta etapa. O histórico contém 55 commits, sendo 46 mudanças sem merge e nove merges. A autoria Git registra 54 commits de Davi Neco, incluindo os nove merges, e um commit inicial de Marcelo Akira Inuzuka, de 1º de dezembro de 2026, que adicionou README e exclusões Git. Os commits de Davi Neco aqui referenciados são de 5 de dezembro de 2026. Os números descrevem o histórico e não medem esforço nem comprovam atividades fora do Git.
+
+| Atividades | Evidências de conteúdo |
+| --- | --- |
+| T01–T02, estrutura, configuração e requisitos | [415dec9](https://github.com/SPD-ES-2026-2/grupo6/commit/415dec9), [00c96b0](https://github.com/SPD-ES-2026-2/grupo6/commit/00c96b0) e [da8d89a](https://github.com/SPD-ES-2026-2/grupo6/commit/da8d89a) |
+| T03–T07, modelagem, ORM, SQLite, DAOs e serviços | [b034076](https://github.com/SPD-ES-2026-2/grupo6/commit/b034076), [9c295c3](https://github.com/SPD-ES-2026-2/grupo6/commit/9c295c3), [8c9efd1](https://github.com/SPD-ES-2026-2/grupo6/commit/8c9efd1), [0de5bb4](https://github.com/SPD-ES-2026-2/grupo6/commit/0de5bb4) e [f2de1fc](https://github.com/SPD-ES-2026-2/grupo6/commit/f2de1fc) |
+| T08–T12, interface, API, Compose, ODM e endpoints | [4098d12](https://github.com/SPD-ES-2026-2/grupo6/commit/4098d12), [c621c40](https://github.com/SPD-ES-2026-2/grupo6/commit/c621c40), [e30eec5](https://github.com/SPD-ES-2026-2/grupo6/commit/e30eec5), [743cda5](https://github.com/SPD-ES-2026-2/grupo6/commit/743cda5) e [8827943](https://github.com/SPD-ES-2026-2/grupo6/commit/8827943) |
+| T13–T14, testes, cobertura, CI e documentação | [c57b808](https://github.com/SPD-ES-2026-2/grupo6/commit/c57b808), [e37db78](https://github.com/SPD-ES-2026-2/grupo6/commit/e37db78), [bad090f](https://github.com/SPD-ES-2026-2/grupo6/commit/bad090f), [2582145](https://github.com/SPD-ES-2026-2/grupo6/commit/2582145) e [ffd53ba](https://github.com/SPD-ES-2026-2/grupo6/commit/ffd53ba) |
+| T15, preparação acadêmica | [Documento consolidado](11-primeira-entrega.md), [roteiro](12-roteiro-demonstracao.md) e [acompanhamento](../PROGRESSO.md) |
+
+O [commit inicial](https://github.com/SPD-ES-2026-2/grupo6/commit/bb3fb1c) é separado das contribuições de implementação. Os merges registram integração das branches. A [minuta individual de Davi Neco](../relatorios/relatorio-individual-davi-neco.md) detalha os arquivos por categoria. Nenhuma outra autoria de integrante foi confirmada no recorte. A participação em reuniões, revisões ou outras atividades pode ser acrescentada com evidência fornecida pelo grupo.
+
+## Issues
+
+Em 5 de dezembro de 2026, a busca por issues do repositório oficial não retornou registros abertos ou fechados. O backlog acima é a referência local. Para a segunda entrega, a organização proposta é abrir issues prospectivas para eventos, transformação, reconciliação e testes e atribuí-las após confirmação do grupo. A auditoria não criou issues retrospectivas.

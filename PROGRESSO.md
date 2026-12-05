@@ -81,4 +81,11 @@ Foram preservados os 92 testes existentes e acrescentados cinco casos para limit
 
 O JaCoCo mediu 52,6% de linhas no Desktop, 61,0% na API padrão e 89,4% na API com MongoDB. Os dois jobs da CI passaram na execução inicial da branch. Consulte a [matriz](docs/09-matriz-rastreabilidade.md) e o [relatório de qualidade](docs/10-relatorio-qualidade.md).
 
-A etapa 12 aguarda autorização.
+
+## Etapa 12 — Preparação da primeira entrega acadêmica
+
+Preparação técnica concluída. A [primeira entrega](docs/11-primeira-entrega.md) reúne 20 dos 27 requisitos funcionais (74,07% por contagem), os dois módulos, a modelagem e as evidências. A suíte padrão aprovou 87 testes e a completa aprovou 97, sem falhas, erros ou ignorados. JavaDoc foi gerado para os dois módulos.
+
+A [auditoria do histórico](docs/03-divisao-tarefas.md#evidências-verificáveis-de-execução), o [modelo individual](relatorios/MODELO_RELATORIO_INDIVIDUAL.md), a [minuta de Davi Neco](relatorios/relatorio-individual-davi-neco.md), o [roteiro](docs/12-roteiro-demonstracao.md) e a [sugestão para o fórum](docs/texto-entrega-forum.md) acompanham a documentação.
+
+A minuta individual e as contribuições sem evidência verificável aguardam revisão dos integrantes. O ZIP é candidato à entrega e deve ser regenerado se a revisão modificar arquivos versionados. A publicação no fórum permanece a cargo do responsável pela entrega. A segunda entrega aguarda autorização.

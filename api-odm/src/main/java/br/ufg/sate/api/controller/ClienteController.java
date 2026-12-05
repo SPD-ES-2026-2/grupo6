@@ -16,6 +16,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
+/** Expõe cadastro e consulta de clientes. A unicidade do CPF é verificada na persistência. */
 @RestController
 @RequestMapping("/api/v1/clientes")
 @Tag(name = "Clientes")

@@ -110,7 +110,7 @@ O avanço de estado representa a aprovação. O esquema atual não armazena iden
 
 Os DAOs compartilham uma fonte. O DAO de itens grava os itens e o total na mesma transação. As operações da ordem retornam a versão recarregada e lançam exceção se a transação falhar. Se o chamador agrupar várias operações, a confirmação final depende da transação externa.
 
-`ServicoException` diferencia validação, registro ausente, duplicidade, regra de negócio e falha de persistência. A tradução usa códigos SQLite em vez de mensagens do driver. A interface deverá apresentar a mensagem pública. A causa original fica disponível para diagnóstico e pode conter detalhes técnicos sensíveis. A futura publicação de eventos pode ser ligada à confirmação da transação externa após cadastros e mudanças de atendimento.
+`ServicoException` diferencia validação, registro ausente, duplicidade, regra de negócio e falha de persistência. A tradução usa códigos SQLite em vez de mensagens do driver. A interface apresenta a mensagem pública. A causa original fica disponível para diagnóstico e pode conter detalhes técnicos sensíveis. A futura publicação de eventos pode ser ligada à confirmação da transação externa após cadastros e mudanças de atendimento.
 
 ### Exemplo
 
@@ -177,3 +177,7 @@ O SQLite usa chaves estrangeiras e múltiplas tabelas para carregar a composiç�
 ## Verificação e cobertura
 
 O POM pai oferece o perfil `coverage` para instrumentar a suíte padrão. Com `mongo-it`, o Failsafe acrescenta a atividade dos testes MongoDB ao relatório da API na mesma execução. Consulte a [matriz de rastreabilidade](09-matriz-rastreabilidade.md) e o [relatório de qualidade](10-relatorio-qualidade.md).
+
+## Gerar JavaDoc
+
+Na raiz, execute `mvn javadoc:javadoc` com Java 21. Com a execução validada do plugin Maven Javadoc 3.12.0, abra `target/reports/apidocs/index.html` em cada módulo. A geração terminou com sucesso nos dois módulos. Permanecem avisos de membros públicos sem comentário ou sem tags completas. A documentação gerada fica em `target`.

@@ -8,7 +8,7 @@ Validação local em Windows, Java Temurin 21.0.13.1, Maven 3.9.16, SQLite via J
 
 ## Inventário
 
-D significa `mvn -pl desktop-orm -am test`. A significa `mvn -pl api-odm -am test`. M significa `mvn -pl api-odm -am -Pmongo-it verify`, com a base configurada pelo [guia da API](08-guia-api-rest.md#testes). G é o [roteiro gráfico optativo](06-testes.md#etapa-08--interface-javafx), executado fora do Surefire. As referências na matriz apontam para as classes listadas aqui.
+D significa `mvn -pl desktop-orm -am test`. A significa `mvn -pl api-odm -am test`. M significa `mvn -pl api-odm -am -Pmongo-it verify`, com a base configurada pelo [guia da API](08-guia-api-rest.md#testes). G é o [roteiro gráfico optativo](06-testes.md#verificação-gráfica-separada), executado fora do Surefire. As referências na matriz apontam para as classes listadas aqui.
 
 | Módulo | Classe | Categoria e responsabilidade | Casos | Requisitos | Regras verificadas | Infraestrutura | Comando |
 | --- | --- | --- | ---: | --- | --- | --- | --- |
@@ -75,7 +75,7 @@ Os endpoints locais retornam contato e CPF no cadastro. A API acadêmica ainda c
 
 ## Limitações e segunda entrega
 
-RF21 a RF27, RN20 e os mecanismos de consistência distribuída permanecem previstos. A cobertura gráfica instrumentada é limitada pela execução do roteiro fora do Maven. A etapa 12 cuidará da preparação da primeira entrega.
+RF21 a RF27, RN20 e os mecanismos de consistência distribuída permanecem previstos. A cobertura gráfica instrumentada é limitada pela execução do roteiro fora do Maven. O documento da [primeira entrega](11-primeira-entrega.md) consolida os resultados.
 
 ## Resultados, regressões e instalação limpa
 
