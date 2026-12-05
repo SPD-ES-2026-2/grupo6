@@ -34,4 +34,10 @@ Modelagem validada. A documentação inclui seis diagramas PlantUML com SVG, com
 
 ## Etapa 05 — Entidades ORM
 
-Aguardando autorização.
+As sete entidades e o enumerador foram implementados no módulo Desktop, com UUID global, campos persistentes, referências por ID e regras de domínio. ORMLite 6.1 usa UUID e enum textual nativos e persisters próprios para centavos e instantes em milissegundos. A ordem lida pelo ORM requer carga explícita da composição.
+
+Validação em Java 21 com `mvn clean test`, `mvn -pl desktop-orm -am clean test` e `mvn clean package`. Os relatórios Surefire registraram 25 testes aprovados, zero falhas, zero erros e zero ignorados. A cobertura inclui metadados ORM, sem conexão SQLite.
+
+## Etapa 06 — Persistência SQLite
+
+Aguardando autorização. Pendentes a criação do esquema, o gerenciador de conexões e a validação de chaves estrangeiras, índices, restrições e transações em SQLite.

@@ -21,7 +21,7 @@ O SATE organiza o atendimento de equipamentos eletrônicos desde a entrada até 
 - Git para versionamento.
 - Docker com Compose para os serviços de infraestrutura quando forem configurados. PlantUML 1.2025.4 gera os diagramas da modelagem.
 
-Na raiz do repositório, execute `mvn validate`, `mvn clean test` e `mvn dependency:tree`. Após a etapa de modelagem, os módulos contêm a estrutura de build e dependências, sem classes ou testes de aplicação.
+Na raiz do repositório, execute `mvn validate`, `mvn clean test` e `mvn dependency:tree`. O módulo Desktop ORM contém as entidades, os conversores e seus testes unitários. A API ODM mantém a estrutura e as dependências iniciais. Consulte a documentação de código para o estado das próximas etapas.
 
 ## Documentação
 
