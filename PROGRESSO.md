@@ -74,4 +74,11 @@ A API cria clientes, equipamentos e solicitações e consulta dados técnicos so
 
 A validação Maven preservou os 69 testes existentes e chegou a 92 testes distintos aprovados, com oito verificações optativas que usam MongoDB real. A aplicação executou via Maven e via JAR contra um banco isolado, com recuperação da mesma solicitação após reiniciar. Veja os [exemplos HTTP](docs/exemplos-api.http) e o [registro de validação](docs/imagens/validacao-api-etapa10.md).
 
-A etapa 11 aguarda autorização.
+
+## Etapa 11 — Consolidação de testes
+
+Foram preservados os 92 testes existentes e acrescentados cinco casos para limites BSON, colisão de UUID, ordenação, OpenAPI e seleção do banco de teste. A suíte completa aprovou 97 casos. A suíte padrão aprovou 87 sem exigir Docker. A regressão em cópia limpa executou o fluxo JavaFX até a entrega e recuperou a solicitação da API após reinício.
+
+O JaCoCo mediu 52,6% de linhas no Desktop, 61,0% na API padrão e 89,4% na API com MongoDB. Os dois jobs da CI passaram na execução inicial da branch. Consulte a [matriz](docs/09-matriz-rastreabilidade.md) e o [relatório de qualidade](docs/10-relatorio-qualidade.md).
+
+A etapa 12 aguarda autorização.
