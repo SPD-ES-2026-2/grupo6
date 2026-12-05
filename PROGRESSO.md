@@ -16,7 +16,8 @@ O repositório oficial é [SPD-ES-2026-2/grupo6](https://github.com/SPD-ES-2026-
 - Integrador reservado para a segunda entrega acadêmica. A modelagem deverá avaliar UUID como identificador global e justificar o uso de referências e documentos incorporados no MongoDB.
 - Estrutura, documentação acadêmica e backlog registrados no repositório.
 - `mvn validate`, `mvn clean test` e `mvn dependency:tree` concluíram com êxito no reator. Os módulos estão vazios e nenhum teste de aplicação foi executado.
-- Publicação da branch sujeita à confirmação de acesso de escrita. A revisão e a integração na `main` seguem o fluxo do grupo.
+- Etapa 03 concluída em 05/12/2026. A branch `chore/estrutura-inicial-sate` foi publicada e integrada diretamente à `main` por merge `--no-ff` no commit `f4db18d`. Os sete commits originais foram confirmados no histórico da `main` remota, com hashes e autorias preservados.
+- Após o merge, `mvn clean test` terminou com `BUILD SUCCESS` no POM raiz e nos dois módulos. O Maven informou que não havia testes para executar.
 
 ### Etapa 03.2 — Complementação dos requisitos
 
