@@ -12,6 +12,7 @@
 
   <properties>
     <javafx.version>21.0.13.1</javafx.version>
+    <sate.db.path>data/sate.db</sate.db.path>
   </properties>
 
   <dependencies>
@@ -44,6 +45,18 @@
   </dependencies>
 
   <build>
+    <plugins>
+      <plugin>
+        <groupId>org.openjfx</groupId>
+        <artifactId>javafx-maven-plugin</artifactId>
+        <configuration>
+          <mainClass>br.ufg.sate.desktop.app.SateApplication</mainClass>
+          <options>
+            <option>-Dsate.db.path=${sate.db.path}</option>
+          </options>
+        </configuration>
+      </plugin>
+    </plugins>
     <pluginManagement>
       <plugins>
         <plugin>

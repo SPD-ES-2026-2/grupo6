@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="br.ufg.sate.desktop.controller.ServicosController" styleClass="pagina" spacing="12">
+    <HBox spacing="9" alignment="CENTER_LEFT">
+        <TextField fx:id="filtro" promptText="Nome exato" accessibleText="Texto da pesquisa" onAction="#pesquisar" HBox.hgrow="ALWAYS"/>
+        <Button text="Pesquisar" onAction="#pesquisar"/>
+    </HBox>
+    <SplitPane dividerPositions="0.66" VBox.vgrow="ALWAYS">
+        <TableView fx:id="tabela" accessibleText="Tabela de servicos" minWidth="270"/>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" minWidth="240">
+            <VBox styleClass="cartao" spacing="9">
+                <Label fx:id="tituloFormulario" text="Novo cadastro" styleClass="secao"/>
+                <Label text="Nome"/>
+                <TextField fx:id="nome" accessibleText="Nome"/>
+                <Label text="Descrição"/>
+                <TextArea fx:id="descricao" accessibleText="Descrição" wrapText="true" prefRowCount="3"/>
+                <Label text="Valor-base"/>
+                <TextField fx:id="valor" accessibleText="Valor-base" promptText="0,00"/>
+                <FlowPane hgap="7" vgap="7">
+                    <Button text="Salvar" onAction="#salvar" styleClass="primary"/>
+                    <Button text="Novo" onAction="#novo"/>
+                    <Button fx:id="excluirBotao" text="Excluir" onAction="#excluir" styleClass="danger"/>
+                </FlowPane>
+                <Label fx:id="mensagem" styleClass="sucesso" wrapText="true"/>
+            </VBox>
+        </ScrollPane>
+    </SplitPane>
+</VBox>

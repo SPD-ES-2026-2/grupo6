@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="br.ufg.sate.desktop.controller.DetalhesOrdemController" styleClass="pagina" spacing="11">
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Button text="Voltar" onAction="#voltar"/>
+        <Label fx:id="resumoEquipamento" styleClass="secao" wrapText="true" HBox.hgrow="ALWAYS"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="status"/>
+        <Label fx:id="total" styleClass="secao"/>
+    </HBox>
+    <FlowPane fx:id="acoesFluxo" hgap="8" vgap="7">
+        <Button fx:id="iniciar" text="Iniciar diagnóstico" onAction="#iniciar" styleClass="primary"/>
+        <Button fx:id="apresentar" text="Apresentar orçamento" onAction="#apresentar" styleClass="primary"/>
+        <Button fx:id="concluir" text="Concluir manutenção" onAction="#concluir" styleClass="primary"/>
+        <Button fx:id="entregar" text="Registrar entrega" onAction="#entregar" styleClass="primary"/>
+        <Button fx:id="cancelar" text="Cancelar ordem" onAction="#cancelar" styleClass="danger"/>
+    </FlowPane>
+    <TabPane fx:id="abas" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+        <Tab text="Dados gerais">
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER">
+                <VBox styleClass="cartao" spacing="11">
+                    <GridPane hgap="17" vgap="10">
+                        <Label text="UUID" styleClass="mutado"/>
+                        <Label fx:id="identificador" wrapText="true" GridPane.columnIndex="1"/>
+                        <Label text="Cliente" styleClass="mutado" GridPane.rowIndex="1"/>
+                        <Label fx:id="cliente" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                        <Label text="Técnico" styleClass="mutado" GridPane.rowIndex="2"/>
+                        <Label fx:id="tecnico" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                        <Label text="Abertura" styleClass="mutado" GridPane.rowIndex="3"/>
+                        <Label fx:id="abertura" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                        <Label text="Conclusão" styleClass="mutado" GridPane.rowIndex="4"/>
+                        <Label fx:id="conclusao" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                    </GridPane>
+                    <FlowPane fx:id="editorTecnico" hgap="8" vgap="7">
+                        <ComboBox fx:id="tecnicoNovo" promptText="Selecione um técnico" accessibleText="Técnico a atribuir" prefWidth="240"/>
+                        <Button fx:id="atribuir" text="Atribuir técnico" onAction="#atribuir"/>
+                    </FlowPane>
+                    <Separator/>
+                    <Label text="Descrição do problema" styleClass="secao"/>
+                    <Label fx:id="problema" wrapText="true"/>
+                </VBox>
+            </ScrollPane>
+        </Tab>
+        <Tab text="Diagnóstico">
+            <VBox styleClass="cartao" spacing="10">
+                <Label fx:id="dataDiagnostico" styleClass="mutado"/>
+                <TextArea fx:id="descricaoDiagnostico" promptText="Descrição do diagnóstico" accessibleText="Descrição do diagnóstico"
+                          wrapText="true" VBox.vgrow="ALWAYS"/>
+                <Button fx:id="salvarDiagnostico" text="Registrar diagnóstico" onAction="#salvarDiagnostico" styleClass="primary"/>
+            </VBox>
+        </Tab>
+        <Tab text="Serviços">
+            <VBox styleClass="cartao" spacing="10">
+                <TableView fx:id="tabelaItens" VBox.vgrow="ALWAYS" accessibleText="Serviços associados"/>
+                <FlowPane fx:id="editorItens" hgap="8" vgap="7">
+                    <ComboBox fx:id="catalogo" promptText="Serviço do catálogo" accessibleText="Serviço para incluir" prefWidth="230"/>
+                    <TextField fx:id="quantidade" text="1" accessibleText="Quantidade" prefWidth="69"/>
+                    <Button fx:id="incluir" text="Incluir serviço" onAction="#incluir" styleClass="primary"/>
+                    <Button fx:id="atualizarQuantidade" text="Atualizar quantidade" onAction="#atualizarQuantidade"/>
+                    <Button fx:id="remover" text="Remover item" onAction="#remover" styleClass="danger"/>
+                </FlowPane>
+            </VBox>
+        </Tab>
+        <Tab fx:id="abaOrcamento" text="Orçamento">
+            <VBox styleClass="cartao" spacing="10">
+                <Label fx:id="situacaoOrcamento" wrapText="true" styleClass="mutado"/>
+                <Label fx:id="diagnosticoOrcamento" wrapText="true"/>
+                <TableView fx:id="tabelaOrcamento" accessibleText="Composição do orçamento" VBox.vgrow="ALWAYS"/>
+                <FlowPane hgap="9" vgap="7">
+                    <Label text="Total" styleClass="mutado"/>
+                    <Label fx:id="totalOrcamento" styleClass="secao"/>
+                    <Button fx:id="visualizar" text="Visualizar orçamento vigente" onAction="#visualizar"/>
+                    <Button fx:id="aprovar" text="Registrar aprovação" onAction="#aprovar" styleClass="primary"/>
+                </FlowPane>
+            </VBox>
+        </Tab>
+    </TabPane>
+    <Label fx:id="mensagem" styleClass="sucesso" wrapText="true"/>
+</VBox>
