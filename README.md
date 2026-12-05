@@ -19,13 +19,17 @@ O SATE organiza o atendimento de equipamentos eletrônicos desde a entrada até 
 
 - JDK 21 e Maven 3.9.x para validar a estrutura.
 - Git para versionamento.
-- Docker com Compose para os serviços de infraestrutura quando forem configurados. PlantUML 1.2025.4 gera os diagramas da modelagem.
+- Docker com Compose para o MongoDB local da API. PlantUML 1.2025.4 gera os diagramas da modelagem.
 
-Na raiz do repositório, execute `mvn validate`, `mvn clean test` e `mvn dependency:tree`. O módulo Desktop ORM inclui a interface JavaFX para cadastros, ordens e histórico, com persistência SQLite. O banco local padrão é `data/sate.db`. Os testes de integração usam bancos temporários. A API ODM mantém a estrutura e as dependências iniciais. Consulte a documentação de código para o estado das próximas etapas.
+Na raiz do repositório, execute `mvn validate`, `mvn clean test` e `mvn dependency:tree`. O módulo Desktop ORM inclui a interface JavaFX para cadastros, ordens e histórico, com persistência SQLite. O banco local padrão é `data/sate.db`. Os testes de integração usam bancos temporários. A API ODM inicia independentemente do Desktop e oferece identificação, saúde do MongoDB e documentação OpenAPI.
 
 ## Executar o Desktop
 
 Na raiz, execute `mvn -pl desktop-orm javafx:run`. O [guia do usuário](docs/07-guia-usuario-desktop.md) apresenta o fluxo de atendimento, capturas da aplicação e instruções para usar um banco de demonstração separado.
+
+## Executar a API REST
+
+Configure as credenciais e a URI conforme o [guia da API](docs/08-guia-api-rest.md). Inicie o MongoDB com `docker compose up -d --wait mongodb` e a API com `mvn -pl api-odm spring-boot:run`.
 
 ## Documentação
 

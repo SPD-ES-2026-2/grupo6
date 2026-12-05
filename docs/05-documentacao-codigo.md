@@ -162,4 +162,6 @@ Execute `mvn -pl desktop-orm javafx:run` na raiz ou `mvn javafx:run` no módulo.
 
 ## Próximas etapas
 
-A configuração da API Spring Boot, a persistência MongoDB e a integração permanecem nas etapas previstas.
+## API Spring Boot
+
+A classe SateApiApplication inicializa o módulo API independente do Desktop. OpenApiConfiguration configura os metadados da documentação, StatusController informa a identidade da API e MongoPingHealthIndicator executa um ping ao MongoDB para compor a saúde do Actuator. A API escuta em loopback e recebe a URI por variável de ambiente. O [guia da API](08-guia-api-rest.md) detalha a execução, os endpoints e as representações documentais previstas.
