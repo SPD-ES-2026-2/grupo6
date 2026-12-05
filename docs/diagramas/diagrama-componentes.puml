@@ -1,0 +1,63 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName SansSerif
+skinparam shadowing false
+skinparam backgroundColor white
+title SATE — Arquitetura proposta
+skinparam componentStyle rectangle
+package "Desktop ORM" {
+  [Interface JavaFX] as FX
+  [Controllers MVC] as MVC
+  [Serviços do Desktop] as DS
+  [Classes de domínio] as Domain
+  [DAOs] as DAO
+  [ORMLite] as ORM
+  [SQLite JDBC] as JDBC
+  database "SQLite" as SQLite
+  FX --> MVC
+  MVC --> DS
+  DS --> Domain
+  DS --> DAO
+  DAO --> ORM
+  ORM --> JDBC
+  JDBC --> SQLite
+}
+actor "Cliente HTTP / Postman" as Client
+package "API REST ODM" {
+  [REST Controllers] as REST
+  [DTOs] as DTO
+  [Serviços da API] as AS
+  [Documentos MongoDB] as Doc
+  [Repositórios] as Repo
+  [Spring Data MongoDB] as ODM
+  database "MongoDB" as Mongo
+  REST --> DTO
+  REST --> AS
+  AS --> Doc
+  AS --> Repo
+  Repo --> ODM
+  ODM --> Mongo
+}
+Client --> REST : HTTP / JSON
+package "Integração — segunda entrega" #FFF2D6 {
+  [Publicadores de eventos] as Pub
+  [Cliente Lettuce] as Lettuce
+  queue "Canal Pub/Sub" as Channel
+  database "Redis" as Redis
+  [Consumidores de eventos] as Sub
+  [Processadores de mensagens] as Proc
+  [Modelo canônico] as Canon
+  [Conversão ORM ↔ ODM] as Convert
+  Pub --> Lettuce : publicar JSON
+  Lettuce --> Channel
+  Channel -- Redis
+  Lettuce --> Sub : entregar ao assinante
+  Sub --> Proc
+  Proc --> Canon
+  Proc --> Convert
+}
+DS ..> Pub : pós-confirmação local
+AS ..> Pub : pós-confirmação local
+Convert ..> AS : aplicação no destino
+Convert ..> DS : aplicação no destino
+@enduml

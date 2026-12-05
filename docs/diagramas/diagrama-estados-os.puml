@@ -1,0 +1,20 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName SansSerif
+skinparam shadowing false
+skinparam backgroundColor white
+title SATE — Ciclo de vida da ordem de serviço
+[*] --> ABERTA : abrir ordem\n[equipamento válido]
+ABERTA --> EM_DIAGNOSTICO : iniciar diagnóstico
+EM_DIAGNOSTICO --> AGUARDANDO_APROVACAO : encaminhar orçamento
+AGUARDANDO_APROVACAO --> EM_MANUTENCAO : aprovar orçamento e iniciar\n[aprovação registrada na operação]
+EM_MANUTENCAO --> CONCLUIDA : concluir e registrar data\n[data de conclusão ≥ abertura]
+CONCLUIDA --> ENTREGUE : registrar entrega
+ABERTA --> CANCELADA : cancelar
+EM_DIAGNOSTICO --> CANCELADA : cancelar
+AGUARDANDO_APROVACAO --> CANCELADA : cancelar
+ENTREGUE --> [*]
+CANCELADA --> [*]
+note right of ENTREGUE : Itens bloqueados para alteração.
+note right of CANCELADA : Sem retorno ao fluxo.
+@enduml

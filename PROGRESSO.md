@@ -25,4 +25,13 @@ Os 27 requisitos funcionais e os 14 requisitos não funcionais fornecidos foram 
 
 ## Etapa 04 — Modelagem UML
 
-Aguardando autorização. Pendentes os diagramas PlantUML e as decisões finais de modelagem. A implementação das aplicações e os testes ocorrerão nas etapas previstas no backlog.
+Modelagem validada. A documentação inclui seis diagramas PlantUML com SVG, comparação ORM/ODM, exemplos Extended JSON e rastreabilidade dos requisitos às regras.
+
+- Identificação por UUID global em texto canônico. Dinheiro em centavos inteiros no SQLite e Decimal128 no MongoDB. Instantes UTC com precisão de milissegundos.
+- O desenho da segunda entrega especifica autoridades de escrita, eventos idempotentes e limites de entrega do Redis Pub/Sub. A implementação e a estratégia durável de reconciliação ficam para a segunda entrega.
+- PlantUML 1.2025.4 sob Java 21 validou a sintaxe e produziu os seis SVGs. Os arquivos foram conferidos quanto à estrutura, conteúdo e legibilidade.
+- `mvn clean test` concluiu com êxito nos dois módulos e no POM raiz. Nenhum teste de aplicação foi executado.
+
+## Etapa 05 — Entidades ORM
+
+Aguardando autorização.

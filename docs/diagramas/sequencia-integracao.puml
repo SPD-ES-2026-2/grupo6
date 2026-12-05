@@ -1,0 +1,79 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName SansSerif
+skinparam shadowing false
+skinparam backgroundColor white
+title SATE — Integração prevista para a segunda entrega
+participant "Serviços Desktop\n(DAOs / SQLite)" as Desktop
+participant "Serviços API\n(Repositórios / MongoDB)" as API
+participant "Publicador" as Pub
+queue "Redis Pub/Sub" as Redis
+participant "Consumidor" as Sub
+control "Processador e\nconversores" as Proc
+group A — Cliente do desktop para a API
+Desktop -> Desktop : Cadastrar cliente no SQLite
+alt Falha na origem
+  Desktop -> Desktop : Informar falha sem publicar
+else Cliente confirmado no SQLite
+  Desktop -> Pub : Encaminhar inclusão pós-confirmação
+  Pub -> Pub : Montar envelope e serializar JSON
+  Pub -> Redis : PUBLISH via Lettuce
+  alt Falha de publicação detectável
+    Pub -> Pub : Registrar falha para reconciliação
+  else Assinante conectado recebe mensagem
+    Redis -> Sub : Entregar JSON via Lettuce
+    Sub -> Proc : Encaminhar evento
+    Proc -> Proc : Desserializar para modelo canônico\ne validar versão, origem e conteúdo
+    alt Evento inválido
+      Proc -> Proc : Registrar rejeição
+    else Evento válido
+      Proc -> API : Converter para o destino\ne aplicar por eventId e UUID
+      alt Repetição já aplicada
+        API --> Proc : Ignorar sem duplicar
+      else Referência ausente ou falha de escrita
+        API --> Proc : Falha para reconciliação
+        Proc -> Proc : Registrar falha
+      else Escrita e registro da aplicação confirmados
+        API -> API : Disponibilizar cliente na API
+        API --> Proc : Aplicado sem republicar
+      end
+    end
+  end
+end
+end
+group B — Ordem da API para o desktop
+API -> API : Abrir ordem ABERTA no MongoDB
+alt Falha na origem
+  API -> API : Informar falha sem publicar
+else Ordem confirmada no MongoDB
+  API -> Pub : Encaminhar inclusão pós-confirmação
+  Pub -> Pub : Montar envelope e serializar JSON
+  Pub -> Redis : PUBLISH via Lettuce
+  alt Falha de publicação detectável
+    Pub -> Pub : Registrar falha para reconciliação
+  else Assinante conectado recebe mensagem
+    Redis -> Sub : Entregar JSON via Lettuce
+    Sub -> Proc : Encaminhar evento
+    Proc -> Proc : Desserializar para modelo canônico\ne validar versão, origem e conteúdo
+    alt Evento inválido
+      Proc -> Proc : Registrar rejeição
+    else Evento válido
+      Proc -> Desktop : Converter para o destino\ne aplicar por eventId e UUID
+      alt Repetição já aplicada
+        Desktop --> Proc : Ignorar sem duplicar
+      else Referência ausente ou falha de escrita
+        Desktop --> Proc : Falha para reconciliação
+        Proc -> Proc : Registrar falha
+      else Escrita e registro da aplicação confirmados
+        Desktop -> Desktop : Disponibilizar ordem no desktop
+        Desktop --> Proc : Aplicado sem republicar
+      end
+    end
+  end
+end
+end
+note over Pub,Proc
+  Assinante desconectado perde a mensagem.
+  A escrita remota não é atômica com a escrita de origem.
+end note
+@enduml

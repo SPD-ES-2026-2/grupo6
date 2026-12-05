@@ -6,7 +6,7 @@ Proposta de backlog local. Os identificadores são referências de planejamento 
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | T01 | Organizar o repositório | Preparar a estrutura, o build e as exclusões do Git. | Reator reconhece desktop e API, e os comandos Maven definidos passam. | — | A definir | A definir | Preparada na branch |
 | T02 | Documentar os requisitos | Consolidar responsabilidades, regras e escopo. | RF01–RF27, RNF01–RNF14 e RN01–RN20 documentados. Os requisitos funcionais e não funcionais estão associados às tarefas. | T01 | A definir | A definir | Documentada na branch |
-| T03 | Elaborar a modelagem UML | Modelar domínio, componentes, sequências e estados. | Cinco diagramas PlantUML revisados, com cardinalidades e transições consistentes. | T02 | A definir | A definir | A fazer |
+| T03 | Elaborar a modelagem UML | Modelar domínio, componentes, sequências e estados. | Cinco diagramas UML e o modelo relacional renderizados, com cardinalidades e transições conferidas. Modelo documental registrado. | T02 | A definir | A definir | Concluída |
 | T04 | Implementar as entidades ORM | Mapear as sete entidades com ORMLite. | Atributos, associações e identidade coerentes com o UML. | T03 | A definir | A definir | A fazer |
 | T05 | Configurar a persistência SQLite | Definir conexão, criação do esquema e integridade referencial. | Banco local inicializa e vínculos e restrições podem ser verificados. | T04 | A definir | A definir | A fazer |
 | T06 | Implementar os DAOs | Encapsular operações relacionais. | CRUD e consultas de histórico cobertos pelas operações previstas. | T05 | A definir | A definir | A fazer |

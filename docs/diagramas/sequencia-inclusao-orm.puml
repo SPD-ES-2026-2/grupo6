@@ -1,0 +1,62 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName SansSerif
+skinparam shadowing false
+skinparam backgroundColor white
+title SATE — Cadastro de cliente no desktop
+actor Atendente
+boundary "Interface JavaFX" as UI
+control ClienteController as Controller
+control ClienteService as Service
+participant ClienteDAO as DAO
+participant ORMLite as ORM
+database SQLite as DB
+Atendente -> UI : Preenche dados e solicita cadastro
+UI -> Controller : cadastrar(dados)
+Controller -> Service : cadastrar(dados)
+Service -> Service : Validar dados e normalizar CPF
+alt Dados inválidos
+  Service --> Controller : Falha de validação
+  Controller --> UI : Exibir campos inválidos
+else Dados válidos
+  Service -> DAO : buscarPorCpf(cpf)
+  DAO -> ORM : Consultar CPF
+  ORM -> DB : SELECT
+  alt Consulta falha
+    DB --> ORM : Erro de leitura
+    ORM --> DAO : Falha
+    DAO --> Service : Falha
+    Service --> Controller : Falha de persistência
+    Controller --> UI : Manter dados e informar erro
+  else Consulta concluída
+    DB --> ORM : Resultado
+    ORM --> DAO : Resultado
+    DAO --> Service : Cliente ou ausência
+    alt CPF já cadastrado
+      Service --> Controller : Conflito de cadastro
+      Controller --> UI : Informar duplicidade
+    else CPF disponível
+      Service -> Service : Gerar UUID
+      Service -> DAO : inserir(cliente)
+      DAO -> ORM : Persistir
+      ORM -> DB : INSERT e confirmação
+      alt Falha ou violação de unicidade
+        DB --> ORM : Erro
+        ORM --> DAO : Falha
+        DAO --> Service : Falha
+        Service --> Controller : Erro de gravação ou conflito
+        Controller --> UI : Manter dados e informar erro
+      else Gravação confirmada
+        DB --> ORM : Confirmação
+        ORM --> DAO : Cliente gravado
+        DAO --> Service : Cliente gravado
+        opt Extensão da segunda entrega
+          Service -> Service : Encaminhar evento pós-confirmação
+        end
+        Service --> Controller : Cadastro confirmado
+        Controller --> UI : Atualizar lista e confirmar
+      end
+    end
+  end
+end
+@enduml
