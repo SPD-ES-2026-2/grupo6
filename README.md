@@ -41,3 +41,6 @@ Configure as credenciais e a URI conforme o [guia da API](docs/08-guia-api-rest.
 - [Testes](docs/06-testes.md)
 - [Requisitos](docs/requisitos.md), [regras de negócio](docs/regras-de-negocio.md) e [escopo](docs/escopo.md)
 - [Acompanhamento](PROGRESSO.md)
+
+- [Matriz de rastreabilidade](docs/09-matriz-rastreabilidade.md)
+- [Relatório de qualidade e cobertura](docs/10-relatorio-qualidade.md)

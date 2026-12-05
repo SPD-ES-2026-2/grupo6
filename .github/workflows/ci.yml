@@ -1,0 +1,49 @@
+name: Validação Maven
+
+on:
+  push:
+    branches: [main, test/consolidacao-qualidade-sate]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    name: ${{ matrix.suite }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [padrao, mongo]
+    env:
+      SATE_MONGO_ROOT_USER: ci_admin
+      SATE_MONGO_ROOT_PASSWORD: senha-local-ci-admin
+      SATE_MONGO_APP_USER: ci_app
+      SATE_MONGO_APP_PASSWORD: senha-local-ci-app
+      SATE_MONGO_DATABASE: sate_test_ci
+      SATE_MONGO_PORT: '27018'
+      SATE_MONGODB_TEST_URI: mongodb://ci_app:senha-local-ci-app@127.0.0.1:27018/sate_test_ci?authSource=sate_test_ci&serverSelectionTimeoutMS=2000
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Compilar e testar sem MongoDB
+        if: matrix.suite == 'padrao'
+        run: mvn -B -Pcoverage clean verify
+      - name: Iniciar MongoDB isolado
+        if: matrix.suite == 'mongo'
+        run: docker compose up -d --wait mongodb
+      - name: Compilar e testar com MongoDB
+        if: matrix.suite == 'mongo'
+        run: mvn -B -Pcoverage,mongo-it clean verify
+      - name: Encerrar MongoDB
+        if: always() && matrix.suite == 'mongo'
+        run: docker compose stop mongodb

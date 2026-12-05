@@ -105,3 +105,9 @@ Os testes unitários cobrem CPF, UUID, dinheiro, precisão temporal, consistênc
 | `mvn -Pmongo-it verify` | 62 | 11 | 11 | 5 | 3 | 92 |
 
 Surefire e Failsafe registraram zero falhas, erros ou ignorados. Há 92 testes distintos, incluindo os 69 existentes. A verificação do JAR e as evidências HTTP estão no [registro da etapa 10](imagens/validacao-api-etapa10.md).
+
+## Etapa 11 — Consolidação
+
+A suíte padrão aprova 87 casos e a completa aprova 97, com cinco novos desde a etapa 10. O [inventário e o relatório](10-relatorio-qualidade.md) discriminam classes, cobertura JaCoCo e regressões. A [matriz](09-matriz-rastreabilidade.md) indica o que cada evidência verifica. O roteiro JavaFX continua optativo e separado do total JUnit.
+
+Para cobertura por módulo, execute `mvn -Pcoverage clean verify`. Com a base de teste isolada, execute `mvn '-Pcoverage,mongo-it' clean verify`. Os relatórios ficam em `target/site/jacoco/` nos dois módulos.

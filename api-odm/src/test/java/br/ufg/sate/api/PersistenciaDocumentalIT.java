@@ -132,6 +132,45 @@ class PersistenciaDocumentalIT {
         assertThat(ordens.findById(ordem.id())).contains(composta);
     }
 
+    @Test
+    void distingueDataAusenteDeEpochEPreservaUuidSemSobrescrita() {
+        var cliente = clientes.insert(MongoFixtures.cliente());
+        var equipamento = equipamentos.insert(MongoFixtures.equipamento(cliente.id()));
+        var epoch = java.time.Instant.EPOCH;
+        var anterior = ordens.insert(new OrdemServicoDocument(MongoFixtures.uuid(), equipamento.id(), null,
+                epoch.minusMillis(1), epoch, "Conclusão no epoch", StatusOrdemServico.CONCLUIDA,
+                BigDecimal.ZERO, null, List.of()));
+        var aberta = ordens.insert(new OrdemServicoDocument(MongoFixtures.uuid(), equipamento.id(), null,
+                epoch, null, "Sem conclusão", StatusOrdemServico.ABERTA, BigDecimal.ZERO, null, List.of()));
+        assertThat(bson("ordens_servico", anterior.id()).getDate("dataAbertura")).isEqualTo(new Date(-1));
+        assertThat(bson("ordens_servico", anterior.id()).getDate("dataConclusao")).isEqualTo(new Date(0));
+        assertThat(bson("ordens_servico", aberta.id())).doesNotContainKey("dataConclusao");
+        assertThat(ordens.findById(anterior.id())).contains(anterior);
+        assertThat(ordens.findById(aberta.id())).contains(aberta);
+        var duplicada = new OrdemServicoDocument(aberta.id(), equipamento.id(), null, epoch, null,
+                "Não sobrescrever", StatusOrdemServico.ABERTA, BigDecimal.ZERO, null, List.of());
+        assertThatThrownBy(() -> ordens.insert(duplicada)).isInstanceOf(DuplicateKeyException.class);
+        assertThat(ordens.findById(aberta.id())).contains(aberta);
+    }
+
+    @Test
+    void ordenaHistoricoPorAberturaEUuidECombinaFiltrosSemVazarOrdens() {
+        var cliente = clientes.insert(MongoFixtures.cliente());
+        var equipamento = equipamentos.insert(MongoFixtures.equipamento(cliente.id()));
+        var tecnico = tecnicos.insert(MongoFixtures.tecnico());
+        var servico = servicos.insert(MongoFixtures.servico());
+        var primeira = ordens.insert(MongoFixtures.ordemCompleta(equipamento.id(), tecnico.id(), servico.id()));
+        var segunda = ordens.insert(MongoFixtures.ordemCompleta(equipamento.id(), tecnico.id(), servico.id()));
+        var recente = ordens.insert(new OrdemServicoDocument(MongoFixtures.uuid(), equipamento.id(), null,
+                primeira.dataAbertura().plusMillis(1), null, "Mais recente", StatusOrdemServico.ABERTA,
+                BigDecimal.ZERO, null, List.of()));
+        var empatadas = java.util.stream.Stream.of(primeira.id(), segunda.id()).sorted().toList();
+        assertThat(consultas.listar(List.of(equipamento.id()), null, null)).extracting(OrdemServicoDocument::id)
+                .containsExactly(recente.id(), empatadas.getFirst(), empatadas.getLast());
+        assertThat(consultas.listar(List.of(equipamento.id()), tecnico.id(), StatusOrdemServico.ABERTA)).isEmpty();
+        assertThat(consultas.listar(List.of(), tecnico.id(), null)).isEmpty();
+    }
+
     private static OrdemServicoDocument recompor(OrdemServicoDocument ordem, OrdemServicoDocument completa,
                                                  BigDecimal valor) {
         return new OrdemServicoDocument(ordem.id(), ordem.equipamentoId(), completa.tecnicoId(),

@@ -173,3 +173,7 @@ Os cinco documentos principais usam `@MongoId(FieldType.STRING)` e referências 
 Cinco interfaces `MongoRepository` fazem persistência e consultas derivadas. `OrdemServicoConsultas` combina critérios tipados e ordena por abertura decrescente e UUID ascendente. `ClienteService`, `EquipamentoService`, `OrdemServicoService` e `CatalogoService` cuidam das referências e dos casos de uso. `ApiMapper` projeta os documentos em DTOs. Os controllers cuidam do HTTP e `ApiExceptionHandler` padroniza erros com Problem Details.
 
 O SQLite usa chaves estrangeiras e múltiplas tabelas para carregar a composição. O MongoDB usa referências textuais a cadastros e grava diagnóstico, itens e total juntos no documento de ordem. As verificações de relacionamento no serviço não equivalem a chaves estrangeiras nem a transações entre coleções. Consulte a [autoridade de escrita e o mapa de requisitos](08-guia-api-rest.md#endpoints-de-negócio).
+
+## Verificação e cobertura
+
+O POM pai oferece o perfil `coverage` para instrumentar a suíte padrão. Com `mongo-it`, o Failsafe acrescenta a atividade dos testes MongoDB ao relatório da API na mesma execução. Consulte a [matriz de rastreabilidade](09-matriz-rastreabilidade.md) e o [relatório de qualidade](10-relatorio-qualidade.md).
