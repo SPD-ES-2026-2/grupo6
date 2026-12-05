@@ -5,7 +5,7 @@
 - **Discente** — Davi Duarte Neco
 - **Matrícula** — 202302601
 - **Disciplina** — Software para Persistência de Dados
-- **Grupo** — 6
+- **Grupo** — 6 (integrante único)
 - **Repositório** — https://github.com/SPD-ES-2026-2/grupo6
 
 ## 1. Introdução
@@ -16,7 +16,7 @@ Na primeira entrega, o trabalho concentrou-se na construção e validação dess
 
 ## 2. Atividades desenvolvidas
 
-Minha participação no projeto abrangeu planejamento, modelagem, desenvolvimento assistido por ferramentas de inteligência artificial, validação, documentação e versionamento incremental.
+Como único integrante do Grupo 6, assumi a responsabilidade por todas as atividades do projeto. Minha participação abrangeu planejamento, modelagem, desenvolvimento assistido por ferramentas de inteligência artificial, validação, documentação e versionamento incremental.
 
 ### 2.1. Planejamento e modelagem
 

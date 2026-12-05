@@ -88,4 +88,4 @@ Preparação técnica concluída. A [primeira entrega](docs/11-primeira-entrega.
 
 A [auditoria do histórico](docs/03-divisao-tarefas.md#evidências-verificáveis-de-execução), o [modelo individual](relatorios/MODELO_RELATORIO_INDIVIDUAL.md), o [relatório de Davi Duarte Neco](relatorios/relatorio-individual-davi-neco.md), o [roteiro](docs/12-roteiro-demonstracao.md) e a [sugestão para o fórum](docs/texto-entrega-forum.md) acompanham a documentação.
 
-O relatório individual de Davi Duarte Neco está consolidado. Responsabilidades e contribuições dos demais integrantes permanecem sem confirmação adicional. A publicação no fórum permanece pendente. A integração pertence à segunda entrega.
+O relatório individual de Davi Duarte Neco está consolidado. Davi Duarte Neco é o único integrante do Grupo 6 e responde por todas as atividades e contribuições discentes do projeto. A publicação no fórum permanece pendente. A integração pertence à segunda entrega.
