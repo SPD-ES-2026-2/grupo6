@@ -1,10 +1,14 @@
 spring:
   application:
     name: SATE
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
   profiles:
     default: dev
   data:
     mongodb:
+      auto-index-creation: true
       uri: "${SATE_MONGODB_URI}"
 
 sate:
