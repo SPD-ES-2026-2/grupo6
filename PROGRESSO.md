@@ -64,4 +64,14 @@ Infraestrutura da API implementada e validada em 5 de dezembro de 2026. Spring B
 
 O Actuator respondeu UP com o MongoDB ativo, DOWN durante a parada e UP após reativação. Java 21 e Maven 3.9.16 executaram as quatro validações previstas. Foram aprovados 62 testes Desktop, seis testes API sem infraestrutura e um teste real com MongoDB isolado. Consulte o [guia de execução](docs/08-guia-api-rest.md) e as [evidências](docs/imagens/validacao-api-etapa09.md).
 
-A entrega acadêmica usa a branch main do [repositório oficial](https://github.com/SPD-ES-2026-2/grupo6). A etapa 10 aguarda autorização. Os requisitos RF13 a RF20 e RF21 a RF27 permanecem nas respectivas etapas de implementação.
+A entrega acadêmica usa a branch main do [repositório oficial](https://github.com/SPD-ES-2026-2/grupo6).
+
+## Etapa 10 — ODM e endpoints REST
+
+A API implementa RF13 a RF20. O MongoDB usa cinco coleções, com diagnóstico e itens incorporados à ordem. A validação direta do BSON confirmou UUIDs textuais, Decimal128, datas e estados textuais. O índice único de CPF rejeitou duplicidade. O histórico conserva valores unitários mesmo quando o catálogo muda.
+
+A API cria clientes, equipamentos e solicitações e consulta dados técnicos sob autoridade do Desktop. Atualização e exclusão física não são expostas por HTTP nesta entrega. Os bancos SQLite e MongoDB funcionam independentemente. RF21 a RF27 ficam para a entrega de integração.
+
+A validação Maven preservou os 69 testes existentes e chegou a 92 testes distintos aprovados, com oito verificações optativas que usam MongoDB real. A aplicação executou via Maven e via JAR contra um banco isolado, com recuperação da mesma solicitação após reiniciar. Veja os [exemplos HTTP](docs/exemplos-api.http) e o [registro de validação](docs/imagens/validacao-api-etapa10.md).
+
+A etapa 11 aguarda autorização.

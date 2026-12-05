@@ -1,0 +1,110 @@
+@base = http://127.0.0.1:8080
+@cpf = 000.000.000-00
+@idInexistente = 10000000-0000-4000-8000-000000000000
+
+### Saúde
+GET {{base}}/actuator/health
+
+### OpenAPI
+GET {{base}}/v3/api-docs
+
+### Cria um cliente (201). Troque o CPF fictício para repetir o fluxo em uma base já inicializada.
+# @name criarCliente
+POST {{base}}/api/v1/clientes
+Content-Type: application/json
+
+{
+  "nome": "Cliente Exemplo",
+  "cpf": "{{cpf}}",
+  "telefone": "+55 00 00000-0000",
+  "email": "cliente@example.test"
+}
+
+### Consulta o cliente por UUID
+GET {{base}}/api/v1/clientes/{{criarCliente.response.body.$.id}}
+
+### Filtra por CPF e trecho do nome
+GET {{base}}/api/v1/clientes?cpf={{cpf}}&nome=Exemplo
+
+### Cria um equipamento ligado ao cliente (201)
+# @name criarEquipamento
+POST {{base}}/api/v1/equipamentos
+Content-Type: application/json
+
+{
+  "tipo": "Notebook",
+  "marca": "Marca Fictícia",
+  "modelo": "Modelo A",
+  "numeroSerie": "DEMO-001",
+  "clienteId": "{{criarCliente.response.body.$.id}}"
+}
+
+### Consulta equipamentos do cliente
+GET {{base}}/api/v1/equipamentos?clienteId={{criarCliente.response.body.$.id}}
+
+### Abre solicitação (201)
+# @name abrirOrdem
+POST {{base}}/api/v1/ordens-servico
+Content-Type: application/json
+
+{
+  "equipamentoId": "{{criarEquipamento.response.body.$.id}}",
+  "descricaoProblema": "Aquecimento durante o uso"
+}
+
+### Consulta a solicitação e seu valor inicial
+GET {{base}}/api/v1/ordens-servico/{{abrirOrdem.response.body.$.id}}
+
+### Consulta a situação
+GET {{base}}/api/v1/ordens-servico/{{abrirOrdem.response.body.$.id}}/status
+
+### Consulta diagnóstico (204 para uma ordem recém-aberta)
+GET {{base}}/api/v1/ordens-servico/{{abrirOrdem.response.body.$.id}}/diagnostico
+
+### Consulta itens (200 com array vazio na abertura)
+GET {{base}}/api/v1/ordens-servico/{{abrirOrdem.response.body.$.id}}/itens
+
+### Consulta orçamento (204 enquanto a ordem estiver sem itens)
+GET {{base}}/api/v1/ordens-servico/{{abrirOrdem.response.body.$.id}}/orcamento
+
+### Consulta o histórico do equipamento
+GET {{base}}/api/v1/equipamentos/{{criarEquipamento.response.body.$.id}}/historico
+
+### Lista ordens abertas do cliente
+GET {{base}}/api/v1/ordens-servico?clienteId={{criarCliente.response.body.$.id}}&status=ABERTA
+
+### Consulta técnicos
+GET {{base}}/api/v1/tecnicos
+
+### Consulta catálogo
+GET {{base}}/api/v1/servicos
+
+### Erro de UUID (400)
+GET {{base}}/api/v1/clientes/id-invalido
+
+### Ordem inexistente (404)
+GET {{base}}/api/v1/ordens-servico/{{idInexistente}}/diagnostico
+
+### CPF duplicado (409 após executar criarCliente)
+POST {{base}}/api/v1/clientes
+Content-Type: application/json
+
+{
+  "nome": "Outra Pessoa Fictícia",
+  "cpf": "{{cpf}}",
+  "telefone": "0000",
+  "email": "outra@example.test"
+}
+
+### Campo controlado pela API (400)
+POST {{base}}/api/v1/ordens-servico
+Content-Type: application/json
+
+{
+  "equipamentoId": "{{criarEquipamento.response.body.$.id}}",
+  "descricaoProblema": "Aquecimento durante o uso",
+  "status": "CONCLUIDA"
+}
+
+### Exclusão física indisponível (405)
+DELETE {{base}}/api/v1/equipamentos/{{criarEquipamento.response.body.$.id}}

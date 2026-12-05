@@ -139,7 +139,7 @@ try (var banco = new DatabaseManager()) {
 | RF08–RF10 | Itens, preços e total, orçamento e estados do atendimento. RN08–RN17. |
 | RF11–RF12 | Histórico do equipamento e filtros por cliente, técnico e situação. RN03–RN06 e RN18. |
 
-RF01 a RF12 estão implementados na camada de serviços. A interface JavaFX ainda deverá entregá-los ao usuário. RF13 a RF27 permanecem nas etapas da API e da integração.
+RF01 a RF12 são atendidos pelos serviços Desktop e pela interface JavaFX. RF13 a RF20 são atendidos na API REST. RF21 a RF27 pertencem à etapa de integração.
 
 ## Interface desktop JavaFX
 
@@ -165,3 +165,11 @@ Execute `mvn -pl desktop-orm javafx:run` na raiz ou `mvn javafx:run` no módulo.
 ## API Spring Boot
 
 A classe SateApiApplication inicializa o módulo API independente do Desktop. OpenApiConfiguration configura os metadados da documentação, StatusController informa a identidade da API e MongoPingHealthIndicator executa um ping ao MongoDB para compor a saúde do Actuator. A API escuta em loopback e recebe a URI por variável de ambiente. O [guia da API](08-guia-api-rest.md) detalha a execução, os endpoints e as representações documentais previstas.
+
+### Organização do ODM
+
+Os cinco documentos principais usam `@MongoId(FieldType.STRING)` e referências UUID em texto. `OrdemServicoDocument` incorpora `DiagnosticoEmbedded` e `ItemOrdemServicoEmbedded`, com nomes de campos compatíveis com o Extended JSON. A configuração do conversor omite o discriminador `_class` porque as coleções e os campos incorporados usam tipos concretos.
+
+Cinco interfaces `MongoRepository` fazem persistência e consultas derivadas. `OrdemServicoConsultas` combina critérios tipados e ordena por abertura decrescente e UUID ascendente. `ClienteService`, `EquipamentoService`, `OrdemServicoService` e `CatalogoService` cuidam das referências e dos casos de uso. `ApiMapper` projeta os documentos em DTOs. Os controllers cuidam do HTTP e `ApiExceptionHandler` padroniza erros com Problem Details.
+
+O SQLite usa chaves estrangeiras e múltiplas tabelas para carregar a composição. O MongoDB usa referências textuais a cadastros e grava diagnóstico, itens e total juntos no documento de ordem. As verificações de relacionamento no serviço não equivalem a chaves estrangeiras nem a transações entre coleções. Consulte a [autoridade de escrita e o mapa de requisitos](08-guia-api-rest.md#endpoints-de-negócio).

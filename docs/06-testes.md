@@ -91,3 +91,17 @@ Os testes unitários do indicador cobrem sucesso e indisponibilidade. Os testes 
 | `mvn -pl api-odm -am -Pmongo-it verify` | 0 | 2 | 4 | 1 | 7 |
 
 Zero falhas, erros ou ignorados em cada execução bem-sucedida. São 69 testes distintos. A [validação HTTP](imagens/validacao-api-etapa09.md) inclui a transição de saúde com uma parada real do MongoDB.
+
+## Etapa 10 — ODM e endpoints REST
+
+Os testes unitários cobrem CPF, UUID, dinheiro, precisão temporal, consistência de composição, mapeamento e referências. Os testes HTTP de contexto e MockMvc verificam contratos, Location, validação, métodos permitidos e erros. O perfil `mongo-it` valida autenticação, BSON, chaves de índice, unicidade, consultas, atualização e exclusão de fixture sem vínculos e preservação do documento após rejeição. Os testes de ponta a ponta usam HTTP em porta aleatória contra MongoDB real, incluindo a leitura de ordens completas inseridas por fixtures.
+
+| Comando | Desktop | Unitários API | HTTP sem MongoDB | MongoDB | Ponta a ponta | Aprovados |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `mvn clean test` | 62 | 11 | 11 | 0 | 0 | 84 |
+| `mvn -pl api-odm -am clean test` | 0 | 11 | 11 | 0 | 0 | 22 |
+| `mvn clean package` | 62 | 11 | 11 | 0 | 0 | 84 |
+| `mvn -pl api-odm -am -Pmongo-it verify` | 0 | 11 | 11 | 5 | 3 | 30 |
+| `mvn -Pmongo-it verify` | 62 | 11 | 11 | 5 | 3 | 92 |
+
+Surefire e Failsafe registraram zero falhas, erros ou ignorados. Há 92 testes distintos, incluindo os 69 existentes. A verificação do JAR e as evidências HTTP estão no [registro da etapa 10](imagens/validacao-api-etapa10.md).

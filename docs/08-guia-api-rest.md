@@ -1,6 +1,6 @@
 # Guia da API REST
 
-A API executa independentemente do Desktop. O pacote `br.ufg.sate.api` contém a classe de inicialização, `config` contém os metadados OpenAPI e a verificação MongoDB e `controller` contém o endpoint de identificação. Spring Boot 3.5.16 gerencia Spring Web, Spring Data MongoDB, Validation, Actuator e Spring Boot Test. O Swagger UI vem de springdoc-openapi 2.8.9. O plugin Maven na mesma versão do Spring Boot produz um JAR executável. [Matriz de compatibilidade do springdoc](https://springdoc.org/v2/faq.html#what-is-the-compatibility-matrix-of-springdoc-openapi-with-spring-boot).
+A API executa independentemente do Desktop. O pacote `br.ufg.sate.api` contém a inicialização. Os subpacotes `model`, `repository`, `service`, `dto`, `mapper`, `controller`, `exception` e `config` separam persistência, regras, contratos e HTTP. Spring Boot 3.5.16 gerencia Spring Web, Spring Data MongoDB, Validation, Actuator e Spring Boot Test. O Swagger UI vem de springdoc-openapi 2.8.9. O plugin Maven na mesma versão do Spring Boot produz um JAR executável. [Matriz de compatibilidade do springdoc](https://springdoc.org/v2/faq.html#what-is-the-compatibility-matrix-of-springdoc-openapi-with-spring-boot).
 
 ## Executar em desenvolvimento
 
@@ -46,7 +46,7 @@ curl.exe -i http://127.0.0.1:8080/v3/api-docs
 curl.exe -i http://127.0.0.1:8080/swagger-ui/index.html
 ```
 
-O Actuator responde HTTP 200 com `{"status":"UP"}` quando o ping funciona, ou HTTP 503 com `{"status":"DOWN"}` diante de uma falha de acesso. Apenas a saúde é exposta, sem detalhes internos. A identificação responde com `{"name":"SATE","version":"0.1.0","module":"api-odm","status":"RUNNING"}`. Essa rota indica que o servidor HTTP responde. Os endpoints de negócio RF13 a RF20 e a integração RF21 a RF27 pertencem a etapas futuras.
+O Actuator responde HTTP 200 com `{"status":"UP"}` quando o ping funciona, ou HTTP 503 com `{"status":"DOWN"}` diante de uma falha de acesso. Apenas a saúde é exposta, sem detalhes internos. A identificação responde com `{"name":"SATE","version":"0.1.0","module":"api-odm","status":"RUNNING"}`. Essa rota indica que o servidor HTTP responde. RF13 a RF20 estão disponíveis nas rotas abaixo. RF21 a RF27 pertencem à entrega de integração.
 
 ## Testes
 
@@ -64,15 +64,45 @@ Remove-Item Env:SATE_MONGODB_TEST_URI, Env:SATE_MONGO_PORT, Env:SATE_MONGO_DATAB
 
 O Failsafe exige um banco com prefixo `sate_test_` antes de executar o ping. A suíte valida a saúde e não escreve nem remove dados. Use Ctrl+C no processo da API e `docker compose stop mongodb` para encerrar o serviço de desenvolvimento mantendo o volume. Limpe a URI da sessão com `Remove-Item Env:SATE_MONGODB_URI`.
 
-## Representações documentais previstas
+## Endpoints de negócio
 
-O [modelo documental](diagramas/modelo-documental.md) define `clientes`, `equipamentos`, `tecnicos`, `servicos` e `ordens_servico`. A ordem incorpora o diagnóstico e os itens e preserva os valores históricos.
+| Requisito | Método e recurso sob `/api/v1` | Resultado |
+| --- | --- | --- |
+| RF13 | `POST /clientes`, `GET /clientes`, `GET /clientes/{id}` | Cadastra, lista e consulta. Filtros `cpf` exato com ou sem máscara e `nome` por trecho. |
+| RF14 | `POST /equipamentos`, `GET /equipamentos`, `GET /equipamentos/{id}` | Cadastra com proprietário existente. Filtros `clienteId` e `numeroSerie` exato. |
+| RF15 | `POST /ordens-servico` | Abre ordem com UUID novo, data UTC, estado ABERTA e total 0,00. |
+| RF16 | `GET /ordens-servico`, `GET /ordens-servico/{id}` | Lista e consulta a composição persistida. Filtros `clienteId`, `equipamentoId`, `tecnicoId` e `status`. |
+| RF17 | `GET /ordens-servico/{id}/status` | Exibe a situação persistida. |
+| RF18 | `GET /ordens-servico/{id}/diagnostico`, `GET /ordens-servico/{id}/itens` | Diagnóstico disponível com 200, ausente com 204. Itens são uma lista, vazia na abertura. |
+| RF19 | `GET /ordens-servico/{id}`, `GET /ordens-servico/{id}/orcamento` | Total persistido na ordem. Orçamento retorna 204 enquanto estiver sem itens. |
+| RF20 | `GET /equipamentos/{id}/historico` | Ordens do equipamento, da mais recente à mais antiga, incluindo solicitações abertas. |
+| Consultas complementares | `GET /tecnicos`, `GET /tecnicos/{id}`, `GET /servicos`, `GET /servicos/{id}` | Busca cadastral somente para leitura, com filtro `nome` e, para técnicos, `especialidade`. |
 
-- UUIDs canônicos podem ser mapeados como `String` com `@MongoId(FieldType.STRING)` para a identidade e campos textuais para referências. Se o domínio ODM mantiver os tipos Java como `UUID`, avalie conversão específica por propriedade ou mapeamento explícito de texto para UUID. O UUID nativo do driver usa representação binária.
-- Propriedades monetárias podem manter `BigDecimal` com `@Field(targetType = FieldType.DECIMAL128)`. Verifique a precisão e os limites do Decimal128 antes de definir conversores adicionais.
-- O mapeamento nativo de `Instant` para BSON Date mantém UTC e precisão de milissegundos. Avalie normalizar o instante no domínio se for necessário comparar objetos antes e depois de persistir.
-- O mapeamento nativo de enum para texto armazena o nome. Mantenha os nomes persistidos estáveis.
+Abra [exemplos-api.http](exemplos-api.http) num cliente HTTP de IDE ou replique os corpos no seu cliente. Execute as inclusões na ordem do arquivo para encadear os UUIDs. Os filtros se combinam por interseção. Buscas por nome e especialidade ignoram caixa e mantêm os acentos. Listas sem correspondência retornam 200 com `[]`. O histórico de um equipamento inexistente retorna 404. As ordenações usam nome para clientes, técnicos e catálogo, tipo/marca/modelo para equipamentos e data de abertura decrescente para ordens. O UUID resolve empates.
 
-Os documentos, índices, repositórios e conversores definitivos ficam para a etapa 10. [Mapeamento do Spring Data MongoDB](https://docs.spring.io/spring-data/mongodb/reference/mongodb/mapping/mapping.html).
+Cada criação retorna HTTP 201 com o caminho do recurso em `Location`. Entradas inválidas, campos JSON desconhecidos ou UUID fora do formato permitido retornam 400. Entidades e referências inexistentes retornam 404. Duplicidade retorna 409, indisponibilidade do MongoDB retorna 503 e uma falha inesperada retorna 500. Os erros usam `application/problem+json`. Quando há erro de Bean Validation, a propriedade `campos` identifica os campos sem reproduzir seus valores. O CPF é textual, com onze dígitos e zeros à esquerda, como no Desktop. Telefone e e-mail são obrigatórios.
 
-[Resultados da validação local e captura do Swagger UI](imagens/validacao-api-etapa09.md).
+## Autoridade de escrita e integridade
+
+A API cria clientes, equipamentos e solicitações. Os DTOs de entrada rejeitam atributos técnicos como status, técnico, diagnóstico, itens, conclusão e valor total. O Desktop mantém a autoridade sobre o cadastro técnico e o catálogo e, após a abertura, sobre a evolução do atendimento. A presença desses dados no MongoDB depende de uma origem autorizada na integração futura. Os cenários com dados completos nesta entrega usam fixtures em banco isolado.
+
+A política futura atribui alterações de cadastros ao sistema que originou o UUID. Nesta etapa, a API expõe somente criação e consulta de cadastros. PUT e DELETE retornam 405 nas rotas de detalhe. A ausência de exclusão física e de transferência de propriedade protege o histórico sem exigir coordenação concorrente entre coleções. A API verifica o proprietário antes de inserir equipamento e o equipamento e seu proprietário antes de abrir ordem. Escritas externas diretas podem contornar essas verificações. O Compose usa MongoDB standalone, sem garantia de transação multidocumento. A gravação de uma ordem com sua composição num único documento é atômica. Escrita técnica condicional e reconciliação de referências ficam para o fluxo de integração.
+
+## Modelo e índices
+
+| Coleção | Índices além de `_id` |
+| --- | --- |
+| `clientes` | `cpf_unico` em `cpf`, único |
+| `equipamentos` | `equipamento_cliente` em `clienteId` e `equipamento_serie` em `numeroSerie`, ambos não únicos |
+| `ordens_servico` | Compostos por equipamento, técnico ou status com `dataAbertura` decrescente. Multikey em `itens.servicoId`. |
+| `tecnicos`, `servicos` | Índice `_id` do MongoDB |
+
+A configuração habilita a criação de índices pelo Spring Data na inicialização. Dados preexistentes com CPF repetido impedem a criação do índice único e a inicialização falha. Identifique e reconcilie os registros antes de iniciar novamente. A aplicação preserva os documentos e o volume. O número de série tem índice de busca sem unicidade.
+
+Todos os IDs e referências são UUIDs canônicos em BSON String, inclusive `_id`. O diagnóstico e os itens usam campo `id` interno e pertencem à ordem. `BigDecimal` com duas casas é validado na faixa de centavos inteiros de 64 bits do SQLite e mapeado para Decimal128. Itens preservam seu preço histórico, e o total deve coincidir com seus subtotais. Datas usam `Instant` e BSON Date com precisão de milissegundos. Estados são nomes textuais. O limite de entrada da descrição da solicitação é de 4.000 caracteres. A futura operação técnica de importação deve reservar espaço para a composição abaixo do limite BSON de 16 MiB.
+
+O perfil `mongo-it` verifica o nome efetivo do banco antes de inicializar o contexto e recusa nomes fora de `sate_test_`. Use um projeto e volume de teste isolados. A suíte cria registros fictícios com identificadores próprios e somente exclui uma fixture de catálogo sem vínculos. Os volumes de teste podem ser preservados entre execuções.
+
+[Modelo documental aprovado](diagramas/modelo-documental.md) · [Validação de infraestrutura da etapa 09](imagens/validacao-api-etapa09.md).
+
+[Validação e captura do Swagger da etapa 10](imagens/validacao-api-etapa10.md).

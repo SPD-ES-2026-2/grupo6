@@ -1,5 +1,6 @@
 package br.ufg.sate.api;
 
+import br.ufg.sate.api.repository.*;
 import com.mongodb.MongoTimeoutException;
 import org.bson.Document;
 import org.junit.jupiter.api.Test;
@@ -19,6 +20,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
+@MockitoBean(types = {ClienteRepository.class, EquipamentoRepository.class, OrdemServicoRepository.class,
+        TecnicoRepository.class, ServicoRepository.class})
 class ApiContextTest {
 
     @Autowired

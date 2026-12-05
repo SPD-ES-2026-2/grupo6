@@ -21,7 +21,7 @@ O SATE organiza o atendimento de equipamentos eletrônicos desde a entrada até 
 - Git para versionamento.
 - Docker com Compose para o MongoDB local da API. PlantUML 1.2025.4 gera os diagramas da modelagem.
 
-Na raiz do repositório, execute `mvn validate`, `mvn clean test` e `mvn dependency:tree`. O módulo Desktop ORM inclui a interface JavaFX para cadastros, ordens e histórico, com persistência SQLite. O banco local padrão é `data/sate.db`. Os testes de integração usam bancos temporários. A API ODM inicia independentemente do Desktop e oferece identificação, saúde do MongoDB e documentação OpenAPI.
+Na raiz do repositório, execute `mvn validate`, `mvn clean test` e `mvn dependency:tree`. O módulo Desktop ORM inclui a interface JavaFX para cadastros, ordens e histórico, com persistência SQLite. O banco local padrão é `data/sate.db`. Os testes de integração usam bancos temporários. A API ODM cobre RF13 a RF20 com cadastro de clientes e equipamentos, abertura de solicitações e consulta do atendimento em MongoDB. Os bancos Desktop e API são independentes nesta entrega.
 
 ## Executar o Desktop
 
@@ -29,7 +29,7 @@ Na raiz, execute `mvn -pl desktop-orm javafx:run`. O [guia do usuário](docs/07-
 
 ## Executar a API REST
 
-Configure as credenciais e a URI conforme o [guia da API](docs/08-guia-api-rest.md). Inicie o MongoDB com `docker compose up -d --wait mongodb` e a API com `mvn -pl api-odm spring-boot:run`.
+Configure as credenciais e a URI conforme o [guia da API](docs/08-guia-api-rest.md). Inicie o MongoDB com `docker compose up -d --wait mongodb` e a API com `mvn -pl api-odm spring-boot:run`. Use os [exemplos HTTP](docs/exemplos-api.http) para repetir o fluxo.
 
 ## Documentação
 
