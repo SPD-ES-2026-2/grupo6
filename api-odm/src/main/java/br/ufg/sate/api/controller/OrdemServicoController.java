@@ -17,6 +17,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
+/** Abre solicitações e consulta o atendimento. O Desktop controla a evolução técnica. */
 @RestController
 @RequestMapping("/api/v1/ordens-servico")
 @Tag(name = "Ordens de serviço")
