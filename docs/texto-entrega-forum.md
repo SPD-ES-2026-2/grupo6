@@ -2,7 +2,7 @@
 
 Olá,
 
-O Grupo 6 apresenta a primeira entrega do **SATE — Sistema de Assistência Técnica de Equipamentos**, desenvolvido na disciplina de Persistência de Dados.
+O Grupo 6 apresenta a primeira entrega do **SATE — Sistema de Assistência Técnica de Equipamentos**, desenvolvido na disciplina de Software para Persistência de Dados.
 
 A solução inclui uma aplicação Desktop para cadastros, ordens de serviço, diagnóstico, orçamento e histórico, com JavaFX, ORMLite e SQLite. A API REST usa Spring Boot e MongoDB para cadastros, abertura de solicitações e consultas de atendimento. Os dois módulos operam com bases independentes.
 
@@ -18,4 +18,4 @@ Grupo 6
 
 ---
 
-Antes de publicar, anexe a versão revisada de `SATE_Grupo6_Entrega1.zip`. Confirme com o grupo os relatórios individuais exigidos. Esta mensagem é uma sugestão; a postagem cabe ao responsável pela entrega.
+**Anexo da entrega** — `SATE_Grupo6_Entrega1.zip`.

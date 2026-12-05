@@ -18,7 +18,7 @@ O backlog registra as atividades e suas dependências. Atribuições e prazos se
 | T12 | Implementar os endpoints REST | Expor cadastro e acompanhamento com DTOs e validação. | Rotas, respostas e erros são verificáveis por requisições HTTP. | T11 | A definir | A definir | Concluída |
 | T13 | Implementar testes unitários | Testar domínio e serviços dos módulos. | Suíte executável no Maven com casos válidos, limites e erros. | T07, T12 | A definir | A definir | Concluída |
 | T14 | Documentar instalação e execução | Registrar pré-requisitos, build, configuração e exemplos HTTP. | Instruções reproduzíveis e exemplos conferidos. | T08, T12 | A definir | A definir | Concluída |
-| T15 | Preparar a entrega parcial | Conferir requisitos, testes e documentação antes do ZIP. | Conteúdo aprovado integrado à main e ZIP conferido. | T13, T14 | A definir | A definir | Preparação técnica concluída. Revisão individual e publicação no fórum pendentes. |
+| T15 | Preparar a entrega parcial | Conferir requisitos, testes e documentação antes do ZIP. | Conteúdo aprovado integrado à main e ZIP conferido. | T13, T14 | A definir | A definir | Preparação técnica e relatório individual de Davi Duarte Neco concluídos. Publicação no fórum pendente. |
 | T16 | Implementar o integrador Redis | Estudar a referência docente e sincronizar eventos por Redis Pub/Sub e Lettuce. | Eventos de inclusão, atualização e exclusão convergem sem duplicidade ou republicação circular, com falhas registradas. | T15 | A definir | A definir | A fazer |
 | T17 | Implementar testes de integração | Validar persistência real, endpoints e sincronização. | Cenários de CRUD, idempotência e sincronização possuem resultados registrados. | T16 | A definir | A definir | A fazer |
 | T18 | Preparar a entrega final | Validar documentação, aplicações e integrador. | Execução reproduzível e evidências consolidadas na entrega. | T17 | A definir | A definir | A fazer |
@@ -39,7 +39,7 @@ A auditoria considera a `main` até `4f08f72`, antes das alterações desta etap
 | T13–T14, testes, cobertura, CI e documentação | [c57b808](https://github.com/SPD-ES-2026-2/grupo6/commit/c57b808), [e37db78](https://github.com/SPD-ES-2026-2/grupo6/commit/e37db78), [bad090f](https://github.com/SPD-ES-2026-2/grupo6/commit/bad090f), [2582145](https://github.com/SPD-ES-2026-2/grupo6/commit/2582145) e [ffd53ba](https://github.com/SPD-ES-2026-2/grupo6/commit/ffd53ba) |
 | T15, preparação acadêmica | [Documento consolidado](11-primeira-entrega.md), [roteiro](12-roteiro-demonstracao.md) e [acompanhamento](../PROGRESSO.md) |
 
-O [commit inicial](https://github.com/SPD-ES-2026-2/grupo6/commit/bb3fb1c) é separado das contribuições de implementação. Os merges registram integração das branches. A [minuta individual de Davi Neco](../relatorios/relatorio-individual-davi-neco.md) detalha os arquivos por categoria. Nenhuma outra autoria de integrante foi confirmada no recorte. A participação em reuniões, revisões ou outras atividades pode ser acrescentada com evidência fornecida pelo grupo.
+O [commit inicial](https://github.com/SPD-ES-2026-2/grupo6/commit/bb3fb1c) é separado das contribuições de implementação. Os merges registram integração das branches. O [relatório individual de Davi Duarte Neco](../relatorios/relatorio-individual-davi-neco.md) detalha os arquivos por categoria. Nenhuma outra autoria de integrante foi confirmada no recorte. A participação em reuniões, revisões ou outras atividades pode ser acrescentada com evidência fornecida pelo grupo.
 
 ## Issues
 

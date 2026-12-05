@@ -2,7 +2,7 @@
 
 ## 1. Identificação do projeto
 
-Sistema de Assistência Técnica de Equipamentos (SATE), disciplina de Persistência de Dados, Grupo 6. [Repositório oficial](https://github.com/SPD-ES-2026-2/grupo6).
+SATE — Sistema de Assistência Técnica de Equipamentos, disciplina de Software para Persistência de Dados, Grupo 6. [Repositório oficial](https://github.com/SPD-ES-2026-2/grupo6).
 
 ## 2. Resumo executivo
 

@@ -2,7 +2,7 @@
 
 - **Integrante** — [Preencher com o nome confirmado]
 - **Identidade Git usada** — [Preencher ou indicar outra forma verificável de participação]
-- **Projeto** — Sistema de Assistência Técnica de Equipamentos, Persistência de Dados, Grupo 6
+- **Projeto** — Sistema de Assistência Técnica de Equipamentos, Software para Persistência de Dados, Grupo 6
 - **Entrega e período** — [Preencher conforme a disciplina]
 
 ## Responsabilidades acordadas
