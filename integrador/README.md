@@ -1,5 +1,12 @@
-# Integrador de entidades
+# Integrador do SATE
 
-Módulo previsto para a segunda entrega acadêmica. Sua finalidade é sincronizar entidades entre SQLite e MongoDB por eventos Redis Pub/Sub com Lettuce, incluindo conversão de modelos, prevenção de duplicidade e de ciclos de republicação e registro de falhas.
+O processo Camel recebe eventos pelo Redis Pub/Sub, valida o envelope, transforma o conteúdo em registros canônicos e publica comandos no canal do destino. O protocolo e os limites do encaminhamento estão no [guia do integrador](../docs/13-integrador.md).
 
-A implementação e a inclusão no build Maven ficam para a segunda entrega, após análise do material de referência da disciplina.
+Com o Redis autenticado em execução, configure `SATE_REDIS_URI` no terminal e execute:
+
+```powershell
+mvn -pl integrador -am package
+mvn -pl integrador exec:java
+```
+
+A suíte padrão roda sem Redis. Para executar o Failsafe, configure `SATE_REDIS_TEST_URI` para um Redis isolado e execute `mvn -pl integrador -am -Pintegration-it verify`.
