@@ -11,6 +11,7 @@
   <modules>
     <module>desktop-orm</module>
     <module>api-odm</module>
+    <module>integrador</module>
   </modules>
 
   <properties>
