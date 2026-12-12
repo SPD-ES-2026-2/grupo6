@@ -16,6 +16,7 @@ import java.nio.file.Path;
 import java.sql.DriverManager;
 import java.time.Duration;
 import java.util.Map;
+import java.util.List;
 import java.util.UUID;
 import java.util.function.BooleanSupplier;
 
@@ -80,6 +81,91 @@ class ClientesEntreBancosIT {
                 clientes.atualizar(local.getId(), "Cliente SQLite atualizado", local.getCpf(), "0001",
                         "sqlite@example.test");
                 aguardar(() -> leNome(http, consulta.uri(), contrato).equals("Cliente SQLite atualizado"));
+                var fonte = banco.connectionSource();
+                var equipamentos = new br.ufg.sate.desktop.service.EquipamentoService(fonte);
+                var tecnicos = new br.ufg.sate.desktop.service.TecnicoService(fonte);
+                var catalogo = new br.ufg.sate.desktop.service.ServicoService(fonte);
+                var ordens = new br.ufg.sate.desktop.service.OrdemServicoService(fonte);
+                var equipamentoDesktop = equipamentos.cadastrar(local.getId(), "Notebook", "Marca", "Modelo", "SATE-D");
+                aguardar(() -> get(http, base.resolve("/api/v1/equipamentos/" + equipamentoDesktop.getId())) == 200);
+                var tecnico = tecnicos.cadastrar("Técnico fictício", "Bancada", "0000", "tecnico@example.test");
+                var primeiro = catalogo.cadastrar("Diagnóstico técnico", "Bancada", new java.math.BigDecimal("70.00"));
+                var segundo = catalogo.cadastrar("Ajuste", "Instalação", new java.math.BigDecimal("22.50"));
+                aguardar(() -> get(http, base.resolve("/api/v1/tecnicos/" + tecnico.getId())) == 200);
+                aguardar(() -> get(http, base.resolve("/api/v1/servicos/" + primeiro.getId())) == 200);
+                aguardar(() -> get(http, base.resolve("/api/v1/servicos/" + segundo.getId())) == 200);
+
+                UUID equipamentoApi = criar(http, contrato, base.resolve("/api/v1/equipamentos"),
+                        Map.of("clienteId", remoto.toString(), "tipo", "Notebook", "marca", "Marca",
+                                "modelo", "Modelo", "numeroSerie", "SATE-A"));
+                aguardar(() -> equipamentos.buscarPorId(equipamentoApi).isPresent());
+                UUID ordem = criar(http, contrato, base.resolve("/api/v1/ordens-servico"),
+                        Map.of("equipamentoId", equipamentoApi.toString(), "descricaoProblema", "Não liga"));
+                aguardar(() -> ordens.buscarCompleta(ordem).isPresent());
+                var inicial = ordens.buscarCompleta(ordem).orElseThrow();
+                assertEquals("ABERTA", inicial.getStatus().name());
+                assertEquals(equipamentoApi, inicial.getEquipamento().getId());
+                ordens.atribuirTecnico(ordem, tecnico.getId());
+                ordens.iniciarDiagnostico(ordem);
+                ordens.registrarDiagnostico(ordem, "Conector solto");
+                ordens.adicionarServico(ordem, primeiro.getId(), 1);
+                ordens.adicionarServico(ordem, segundo.getId(), 2);
+                ordens.aprovarOrcamento(ordens.apresentarOrcamento(ordem));
+                ordens.concluirManutencao(ordem);
+                ordens.entregarEquipamento(ordem);
+                URI ordemUri = base.resolve("/api/v1/ordens-servico/" + ordem);
+                aguardar(() -> "ENTREGUE".equals(ler(http, contrato, ordemUri).get("status")));
+                var lidaMongo = ler(http, contrato, ordemUri);
+                var lidaSqlite = ordens.buscarCompleta(ordem).orElseThrow();
+                assertEquals(ordem.toString(), lidaMongo.get("id"));
+                assertEquals(tecnico.getId().toString(), lidaMongo.get("tecnicoId"));
+                assertEquals(equipamentoApi.toString(), lidaMongo.get("equipamentoId"));
+                assertEquals(lidaSqlite.getDataAbertura().toString(), lidaMongo.get("dataAbertura"));
+                var total = new java.math.BigDecimal(lidaMongo.get("valorTotal").toString());
+                assertEquals(0, total.compareTo(lidaSqlite.getValorTotal()));
+                assertEquals(0, total.compareTo(new java.math.BigDecimal("115.00")));
+                assertEquals(2, ((List<?>) lidaMongo.get("itens")).size());
+                assertEquals("Conector solto", ((Map<?, ?>) lidaMongo.get("diagnostico")).get("descricao"));
+                assertEquals(200, get(http, URI.create(ordemUri + "/itens")));
+                assertEquals(200, get(http, URI.create(ordemUri + "/orcamento")));
+                assertEquals(200, get(http, URI.create(ordemUri + "/diagnostico")));
+                assertEquals(200, get(http, base.resolve("/api/v1/equipamentos/" + equipamentoApi + "/historico")));
+                assertThrows(br.ufg.sate.desktop.service.ServicoException.class,
+                        () -> equipamentos.excluir(equipamentoApi));
+                assertThrows(br.ufg.sate.desktop.service.ServicoException.class,
+                        () -> catalogo.excluir(primeiro.getId()));
+
+                var descartavel = catalogo.cadastrar("Serviço sem vínculo", "Teste de exclusão",
+                        new java.math.BigDecimal("10.00"));
+                URI servicoUri = base.resolve("/api/v1/servicos/" + descartavel.getId());
+                aguardar(() -> get(http, servicoUri) == 200);
+                catalogo.excluir(descartavel.getId());
+                aguardar(() -> get(http, servicoUri) == 404);
+                var republicacao = br.ufg.sate.integrador.AdaptadorRedis.evento(UUID.randomUUID(),
+                        br.ufg.sate.integrador.Evento.Origem.DESKTOP, 1,
+                        br.ufg.sate.integrador.Evento.Tipo.SERVICO, br.ufg.sate.integrador.Evento.Operacao.CREATE,
+                        descartavel.getId(), new br.ufg.sate.integrador.Canonico.Servico(descartavel.getId(),
+                                "Serviço sem vínculo", "Reenvio antigo", new java.math.BigDecimal("10.00")));
+                var redisClient = io.lettuce.core.RedisClient.create(RedisURI.create(redis));
+                try (var comandoRedis = redisClient.connect(); var ackRedis = redisClient.connectPubSub()) {
+                    var confirmado = new java.util.concurrent.LinkedBlockingQueue<String>();
+                    ackRedis.addListener(new io.lettuce.core.pubsub.RedisPubSubAdapter<String, String>() {
+                        @Override
+                        public void message(String canal, String mensagem) {
+                            if (mensagem.contains(republicacao.eventId().toString())) confirmado.add(mensagem);
+                        }
+                    });
+                    ackRedis.sync().subscribe(prefixo.confirmacoes());
+                    String mensagem = contrato.escrever(republicacao);
+                    comandoRedis.sync().publish(prefixo.eventos(republicacao.source()), mensagem);
+                    assertNotNull(confirmado.poll(10, java.util.concurrent.TimeUnit.SECONDS));
+                    comandoRedis.sync().publish(prefixo.eventos(republicacao.source()), mensagem);
+                    assertNotNull(confirmado.poll(10, java.util.concurrent.TimeUnit.SECONDS));
+                    assertEquals(404, get(http, servicoUri));
+                } finally {
+                    redisClient.shutdown();
+                }
+                System.out.printf("EVIDENCIA ordem=%s estado=%s total=%s%n", ordem, lidaMongo.get("status"), total);
             }
         } finally {
             api.destroy();
@@ -97,6 +183,25 @@ class ClientesEntreBancosIT {
             try (var rows = stmt.executeQuery()) {
                 return rows.next() && java.util.Objects.equals(resultado, rows.getString(1));
             }
+        } catch (Exception ex) {
+            throw new AssertionError(ex);
+        }
+    }
+
+    private static UUID criar(HttpClient http, ContratoEventos contrato, URI uri, Map<String, String> dados)
+            throws Exception {
+        var pedido = HttpRequest.newBuilder(uri).header("Content-Type", "application/json")
+                .POST(HttpRequest.BodyPublishers.ofString(contrato.escrever(dados))).build();
+        var resposta = http.send(pedido, HttpResponse.BodyHandlers.ofString());
+        assertEquals(201, resposta.statusCode(), resposta.body());
+        return UUID.fromString((String) contrato.ler(resposta.body(), Map.class).get("id"));
+    }
+
+    private static Map<?, ?> ler(HttpClient http, ContratoEventos contrato, URI uri) {
+        try {
+            var resposta = http.send(HttpRequest.newBuilder(uri).timeout(Duration.ofSeconds(2)).GET().build(),
+                    HttpResponse.BodyHandlers.ofString());
+            return resposta.statusCode() == 200 ? contrato.ler(resposta.body(), Map.class) : Map.of();
         } catch (Exception ex) {
             throw new AssertionError(ex);
         }
