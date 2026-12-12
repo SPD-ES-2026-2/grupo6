@@ -105,3 +105,7 @@ A integração das demais entidades, a reconciliação completa, a validação f
 ### Expansão da integração
 
 Equipamentos, técnicos, catálogo e ordem com diagnóstico e itens passaram a usar os canais existentes. O teste real executou cadastro, solicitação pela API, atendimento pelo serviço Desktop e consulta da ordem entregue, com o mesmo UUID e total de R$ 115,00. Uma exclusão de serviço sem vínculos propagou ao MongoDB, e o reenvio obsoleto encontrou o tombstone. A interface JavaFX pode executar o roteiro, mas o cenário automatizado integrado usa os serviços Desktop.
+
+## Etapa 15 — Consolidação da segunda entrega
+
+A integração do atendimento está na main pelo merge `b51623f`. A suíte combinada aprova 103 testes, com zero falhas, erros ou ignorados. A documentação da [segunda entrega](docs/15-entrega-final.md), o [roteiro integrado](docs/16-demonstracao-integrada.md) e o [texto para o fórum](docs/texto-entrega-final-forum.md) reúnem resultados e limites verificados. A postagem acadêmica fica a cargo do discente.

@@ -194,3 +194,17 @@ Os 20 requisitos funcionais implementados e os 97 testes aprovados constituem ev
 - [Matriz de rastreabilidade](https://github.com/SPD-ES-2026-2/grupo6/blob/main/docs/09-matriz-rastreabilidade.md)
 - [Relatório de qualidade](https://github.com/SPD-ES-2026-2/grupo6/blob/main/docs/10-relatorio-qualidade.md)
 - [Integração contínua da preparação da entrega](https://github.com/SPD-ES-2026-2/grupo6/actions/runs/47568240764)
+
+## 13. Segunda entrega
+
+Como único integrante do Grupo 6, fui responsável pela integração entre Desktop ORM e API ODM. Estendi o modelo canônico e os adaptadores, preservei os UUIDs e usei revisões para sincronizar a composição da ordem. A demonstração automatizada abriu uma ordem por HTTP, executou o atendimento pelo serviço Desktop e recuperou o estado ENTREGUE e o valor de R$ 115,00 pela API.
+
+| Contribuição | Evidência |
+| --- | --- |
+| Rotas Camel, Lettuce e fila persistente de encaminhamento | [91ba0eb](https://github.com/SPD-ES-2026-2/grupo6/commit/91ba0eb) |
+| Adaptadores, outbox SQLite e documento de origem MongoDB | [57b00c5](https://github.com/SPD-ES-2026-2/grupo6/commit/57b00c5) |
+| Sincronização de cadastros, ordem e exclusões | [a8a7b8a](https://github.com/SPD-ES-2026-2/grupo6/commit/a8a7b8a) |
+| Teste do atendimento e tombstone | [0dd9c0d](https://github.com/SPD-ES-2026-2/grupo6/commit/0dd9c0d) |
+| CI e documentação do atendimento | [3e0fd68](https://github.com/SPD-ES-2026-2/grupo6/commit/3e0fd68) · [7ccd129](https://github.com/SPD-ES-2026-2/grupo6/commit/7ccd129) |
+
+Os [resultados da segunda entrega](../docs/15-entrega-final.md) indicam o que foi demonstrado e as limitações da verificação. Permanece a declaração de uso de ferramentas de inteligência artificial da seção 9.

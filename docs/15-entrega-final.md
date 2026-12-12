@@ -44,3 +44,15 @@ A proteção de exclusões e novas referências no MongoDB pressupõe uma única
 ## Evidências e entrega
 
 A suíte integrada inicia a API e usa os serviços do Desktop, MongoDB, Redis e rotas Camel reais. A execução verifica a persistência em ambos os bancos sem depender de fixtures de atendimento. O teste automatizado comunica-se pelo serviço Desktop, sem interação com a janela JavaFX. [Matriz de rastreabilidade](09-matriz-rastreabilidade.md) · [Roteiro](16-demonstracao-integrada.md) · [Relatório individual](../relatorios/relatorio-individual-davi-neco.md).
+
+### Resultado registrado
+
+A execução limpa com `mvn -Pmongo-it,integration-it,coverage clean verify` aprovou 103 testes distintos. São 63 do Desktop, incluindo o cenário integrado, 35 da API e cinco do integrador. Houve zero falhas, erros ou ignorados. O teste registrou a ordem `b7b3d1f9-9130-4038-8df5-b93a4d65c6f9`, estado `ENTREGUE` e total de R$ 115,00 em SQLite e MongoDB. A exclusão de um item de catálogo sem vínculos propagou, e um evento antigo repetido não recriou o cadastro. O teste preservou o histórico e recusou a exclusão de um serviço vinculado.
+
+| Módulo | Instruções | Linhas | Métodos | Ramificações |
+| --- | ---: | ---: | ---: | ---: |
+| Desktop | 55,7% | 57,8% | 63,1% | 43,6% |
+| API | 45,7% | 51,1% | 71,5% | 25,1% |
+| Integrador | 67,0% | 63,4% | 73,8% | 46,2% |
+
+A cobertura corresponde aos processos de teste instrumentados pelo Maven. O JAR da API iniciado pelo cenário integrado roda em um processo separado, fora dessa medição. A execução não demonstrou reconciliação automática prolongada, falha de toda a infraestrutura ou exclusão remota de cada tipo de cadastro. A [CI da integração](https://github.com/SPD-ES-2026-2/grupo6/actions/runs/48994553730) aprovou os dois jobs.
