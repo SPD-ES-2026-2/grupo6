@@ -35,6 +35,18 @@ final class IntegracaoClientesSqlite implements AdaptadorRedis.Persistencia {
                           cliente TEXT PRIMARY KEY, revisao INTEGER NOT NULL
                         )
                         """);
+                stmt.execute("""
+                        CREATE INDEX IF NOT EXISTS integracao_cliente_por_revisao
+                        ON integracao_cliente_outbox (cliente, revisao)
+                        """);
+                stmt.execute("""
+                        INSERT INTO integracao_cliente_outbox
+                        (evento, cliente, revisao, operacao, nome, cpf, telefone, email)
+                        SELECT lower(hex(randomblob(16))), c.id, 1, 'CREATE', c.nome, c.cpf, c.telefone, c.email
+                        FROM cliente c
+                        WHERE NOT EXISTS (SELECT 1 FROM integracao_cliente_outbox o WHERE o.cliente = c.id)
+                          AND NOT EXISTS (SELECT 1 FROM integracao_cliente_replica r WHERE r.cliente = c.id)
+                        """);
                 for (String operacao : List.of("INSERT", "UPDATE", "DELETE")) {
                     String linha = operacao.equals("DELETE") ? "OLD" : "NEW";
                     String tipo = operacao.equals("INSERT") ? "CREATE" : operacao;

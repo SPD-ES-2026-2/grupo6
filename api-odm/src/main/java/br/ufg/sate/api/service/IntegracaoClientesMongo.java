@@ -41,11 +41,15 @@ class IntegracaoClientesMongo implements AdaptadorRedis.Persistencia {
     }
 
     ClienteDocument cadastrar(ClienteDocument cliente) {
-        var metadados = new Document("origem", "API").append("revisao", 1L)
+        mongo.insert(bson(cliente).append("_integracao", metadadosOrigem()), "clientes");
+        return cliente;
+    }
+
+    private static Document metadadosOrigem() {
+        return new Document("origem", "API").append("revisao", 1L)
                 .append("evento", UUID.randomUUID().toString())
                 .append("instante", java.util.Date.from(Instant.now().truncatedTo(ChronoUnit.MILLIS)));
-        mongo.insert(bson(cliente).append("_integracao", metadados), "clientes");
-        return cliente;
+
     }
 
     private MongoCollection<Document> clientes() {
@@ -54,6 +58,10 @@ class IntegracaoClientesMongo implements AdaptadorRedis.Persistencia {
 
     @Override
     public List<Evento> pendentes() {
+        for (Document cliente : clientes().find(Filters.exists("_integracao", false)).limit(100)) {
+            clientes().updateOne(Filters.and(Filters.eq("_id", cliente.getString("_id")),
+                    Filters.exists("_integracao", false)), Updates.set("_integracao", metadadosOrigem()));
+        }
         var eventos = new ArrayList<Evento>();
         for (Document cliente : clientes().find(Filters.and(Filters.eq(ORIGEM, "API"),
                 Filters.exists(EVENTO), Filters.exists(RESULTADO, false))).limit(100)) {

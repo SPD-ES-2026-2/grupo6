@@ -8,7 +8,7 @@ Ao habilitar a integração no Desktop, o banco cria de forma aditiva as tabelas
 
 A API enfileira o cadastro junto ao cliente no mesmo documento, com origem, evento e instante. O MongoDB standalone aplica a criação de forma atômica por documento. A confirmação grava o resultado na pendência. Os metadados de réplica preservam a origem Desktop e a revisão, e as atualizações recebidas usam filtro condicional.
 
-Os destinos confirmam após aplicar ou identificar que uma revisão já foi aplicada. Uma colisão de CPF com outro UUID é rejeitada. A réplica recebida no Desktop não gera um novo evento. A exclusão física de clientes no MongoDB permanece protegida devido aos vínculos entre coleções. A outbox ativa registra alterações novas. Carga inicial de cadastros preexistentes e reconciliação pela origem permanecem pendentes.
+Os destinos confirmam após aplicar ou identificar que uma revisão já foi aplicada. Uma colisão de CPF com outro UUID é rejeitada. A réplica recebida no Desktop não gera um novo evento. A exclusão física de clientes no MongoDB permanece protegida devido aos vínculos entre coleções. A carga inicial enfileira clientes locais preexistentes sem metadados. A reconciliação periódica do estado completo continua pendente.
 
 ## Executar
 

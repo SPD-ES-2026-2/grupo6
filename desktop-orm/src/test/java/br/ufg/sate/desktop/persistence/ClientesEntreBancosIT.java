@@ -41,6 +41,11 @@ class ClientesEntreBancosIT {
         builder.environment().put("SATE_REDIS_PREFIX", prefixo.prefixo());
         builder.environment().put("SATE_HTTP_PORT", Integer.toString(base.getPort()));
         builder.redirectErrorStream(true).redirectOutput(pasta.resolve("api.log").toFile());
+        UUID preexistente;
+        try (var antes = new DatabaseManager(arquivo)) {
+            preexistente = new ClienteService(antes.connectionSource())
+                    .cadastrar("Cliente preexistente", cpf(), "0000", "anterior@example.test").getId();
+        }
         Process api = builder.start();
 
         try (var banco = new DatabaseManager(arquivo);
@@ -54,6 +59,7 @@ class ClientesEntreBancosIT {
                 aguardar(() -> get(http, base.resolve("/actuator/health")) == 200);
                 var consulta = HttpRequest.newBuilder(base.resolve("/api/v1/clientes/" + local.getId())).GET().build();
                 aguardar(() -> get(http, consulta.uri()) == 200);
+                aguardar(() -> get(http, base.resolve("/api/v1/clientes/" + preexistente)) == 200);
                 var lido = contrato.ler(http.send(consulta, HttpResponse.BodyHandlers.ofString()).body(), Map.class);
                 assertEquals(local.getId().toString(), lido.get("id"));
                 assertEquals(local.getCpf(), lido.get("cpf"));
@@ -80,7 +86,7 @@ class ClientesEntreBancosIT {
             if (!api.waitFor(10, java.util.concurrent.TimeUnit.SECONDS)) api.destroyForcibly();
         }
         try (var reaberto = new DatabaseManager(arquivo)) {
-            assertEquals(2, new ClienteService(reaberto.connectionSource()).listar().size());
+            assertEquals(3, new ClienteService(reaberto.connectionSource()).listar().size());
         }
     }
 
