@@ -28,13 +28,13 @@ Nos requisitos, a segunda coluna aponta para a regra de negócio quando há rela
 | RF18 | RN07–RN09,RN11 | API | OrdemServicoController e ApiMapper | ContratosRestTest, FluxoHttpIT e PersistenciaDocumentalIT | Surefire e Failsafe | Implementado e testado |
 | RF19 | RN10–RN13 | API | OrdemServicoDocument e OrcamentoDto | DocumentosTest e FluxoHttpIT | Surefire e Failsafe | Implementado e testado |
 | RF20 | RN03,RN11,RN18 | API | OrdemServicoConsultas e EquipamentoController | FluxoHttpIT e PersistenciaDocumentalIT | Failsafe | Implementado e testado |
-| RF21 | RN19,RN20 | Desktop, API e Integrador | Publicação de cadastro de clientes | ClientesEntreBancosIT | Failsafe, SQLite, MongoDB e Redis | Parcial, validado para clientes |
-| RF22 | RN19,RN20 | Desktop e Integrador | Publicação de atualização de cliente de origem Desktop | ClientesEntreBancosIT | Failsafe, SQLite, MongoDB e Redis | Parcial, validado para clientes |
-| RF23 | RN18–RN20 | Integrador | Publicação de exclusão | — | — | Previsto para a segunda entrega |
-| RF24 | RN19,RN20 | Desktop, API e Integrador | Consumo de comandos de clientes | ClientesEntreBancosIT | Failsafe | Parcial, validado para clientes |
-| RF25 | RN10–RN14,RN19 | Desktop, API e Integrador | Conversão de cliente por modelo canônico | ClientesEntreBancosIT e RotasTest | Surefire e Failsafe | Parcial, validado para clientes |
-| RF26 | RN19,RN20 | Desktop, API e Integrador | Sincronização bidirecional de clientes | ClientesEntreBancosIT | Failsafe | Parcial, validado para clientes |
-| RF27 | RN20 | Integrador | Registro de falhas de integração | — | — | Previsto para a segunda entrega |
+| RF21 | RN19,RN20 | Desktop, API e Integrador | Publicação de inclusões e da solicitação aberta por HTTP | ClientesEntreBancosIT | Failsafe com SQLite, MongoDB e Redis | Implementado e testado |
+| RF22 | RN19,RN20 | Desktop e Integrador | Publicação de snapshots de atualização e evolução técnica | ClientesEntreBancosIT | Failsafe | Implementado e testado |
+| RF23 | RN18–RN20 | Desktop e API | Exclusão permitida com tombstone no destino | ClientesEntreBancosIT | Failsafe, catálogo sem vínculo e proteção do histórico | Implementado com validação parcial |
+| RF24 | RN19,RN20 | Desktop, API e Integrador | Recebimento de comandos nos destinos | ClientesEntreBancosIT | Failsafe | Implementado e testado |
+| RF25 | RN10–RN14,RN19 | Desktop, API e Integrador | Conversão de cadastros e ordem para o modelo canônico | ContratoEventosTest e ClientesEntreBancosIT | Surefire e Failsafe | Implementado e testado |
+| RF26 | RN19,RN20 | Desktop, API e Integrador | Sincronização dos cadastros e atendimento completo | ClientesEntreBancosIT | Failsafe | Implementado e testado |
+| RF27 | RN20 | Integrador | Rejeições sanitizadas e falhas de entrega | RotasTest, RedisRotasIT | Surefire e Failsafe | Implementado com validação parcial |
 
 ## Requisitos não funcionais
 
@@ -44,7 +44,7 @@ Nos requisitos, a segunda coluna aponta para a regra de negócio quando há rela
 | RNF02 | RN01–RN14 | Desktop | DatabaseManager e ORMLite | EsquemaSqliteTest, MapeamentoOrmTest e DaoSqliteTest | Surefire | Implementado e testado |
 | RNF03 | RN01–RN14 | API | MongoRepository, MongoTemplate e documentos | PersistenciaDocumentalIT e MongoConnectivityIT | Failsafe | Implementado e testado |
 | RNF04 | — | API | Spring MVC e DTOs | ContratosRestTest, ApiContextTest e FluxoHttpIT | Surefire e Failsafe | Implementado e testado |
-| RNF05 | RN20 | Integrador | Comunicação Redis Pub/Sub por canais de origem e destino | RedisRotasIT e ClientesEntreBancosIT | Failsafe | Parcial, validado para clientes |
+| RNF05 | RN20 | Integrador | Comunicação Redis Pub/Sub por canais de origem e destino | RedisRotasIT e ClientesEntreBancosIT | Failsafe | Implementado e testado |
 | RNF06 | — | Desktop | Fluxos e telas JavaFX | VerificacaoGrafica cobre operações, sem avaliação com usuários | roteiro JavaFX | Implementado com validação parcial |
 | RNF07 | — | Desktop e API | Pacotes, serviços, controllers e persistência | Revisão de código e diagrama de componentes | revisão e execução | Implementado e testado |
 | RNF08 | — | Desktop e API | JUnit, Surefire e Failsafe | Relatórios Maven das duas suítes | Surefire e Failsafe | Implementado e testado |
@@ -52,7 +52,7 @@ Nos requisitos, a segunda coluna aponta para a regra de negócio quando há rela
 | RNF10 | — | Repositório | GitHub e main | Histórico Git remoto | revisão e execução | Implementado e testado |
 | RNF11 | RN01–RN18 | Desktop e API | Serviços, documentos e índices | AtendimentoServiceTest, ContratosRestTest, EsquemaSqliteTest e PersistenciaDocumentalIT | Surefire e Failsafe | Implementado e testado |
 | RNF12 | — | Desktop e API | POM pai e módulos | Build e execução em árvore obtida por git archive | revisão e execução e Surefire | Implementado e testado |
-| RNF13 | RN19,RN20 | Integrador | Idempotência e prevenção de ciclos | — | — | Previsto para a segunda entrega |
+| RNF13 | RN19,RN20 | Integrador e destinos | Idempotência, revisões e proteção de réplicas | ClientesEntreBancosIT | Failsafe | Implementado com validação parcial |
 | RNF14 | — | Desktop e API | Loopback, validação e tratamento de erros | Revisão de exposição e ContratosRestTest, sem controle de acesso por usuário | revisão e execução e Surefire | Implementado com validação parcial |
 
 ## Regras de negócio
@@ -77,5 +77,5 @@ Nos requisitos, a segunda coluna aponta para a regra de negócio quando há rela
 | RN16 | RN16 | Desktop | OrdemServico e ItemOrdemServicoDao | DaoSqliteTest e AtendimentoServiceTest | Surefire | Implementado e testado |
 | RN17 | RN17 | Desktop | StatusOrdemServico e OrdemServico | OrdemServicoTest e AtendimentoServiceTest | Surefire | Implementado e testado |
 | RN18 | RN18 | Desktop e API | FKs, serviços, histórico e ausência de DELETE na API | DaoSqliteTest, AtendimentoServiceTest, ContratosRestTest e FluxoHttpIT | Surefire e Failsafe | Implementado e testado |
-| RN19 | RN19 | Desktop e API | Preservação de UUID textual na réplica | ClienteTest, EsquemaSqliteTest, PersistenciaDocumentalIT e ClientesEntreBancosIT | Surefire e Failsafe | Implementado com validação parcial |
-| RN20 | RN20 | Integrador | Reprocessamento idempotente | — | — | Previsto para a segunda entrega |
+| RN19 | RN19 | Desktop e API | Preservação de UUID textual e vínculos | ClientesEntreBancosIT | Failsafe | Implementado e testado |
+| RN20 | RN20 | Integrador e destinos | Evento repetido e revisão obsoleta, incluindo tombstone | ClientesEntreBancosIT e RedisRotasIT | Failsafe | Implementado com validação parcial |

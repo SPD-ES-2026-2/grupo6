@@ -101,3 +101,7 @@ O [guia do integrador](docs/13-integrador.md) descreve os limites de entrega. A 
 Os adaptadores de cliente foram conectados às aplicações. A outbox SQLite é transacional e a pendência MongoDB é incorporada ao cliente na criação. O cenário de integração com SQLite, MongoDB, Redis e Camel reais aprovou o cadastro nos dois sentidos, a preservação dos UUIDs, a confirmação de gravação e a recuperação dos clientes após reabrir o SQLite. A [documentação do fluxo](docs/14-integracao-clientes.md) descreve como reproduzir o teste.
 
 A integração das demais entidades, a reconciliação completa, a validação final e o pacote da segunda entrega permanecem pendentes.
+
+### Expansão da integração
+
+Equipamentos, técnicos, catálogo e ordem com diagnóstico e itens passaram a usar os canais existentes. O teste real executou cadastro, solicitação pela API, atendimento pelo serviço Desktop e consulta da ordem entregue, com o mesmo UUID e total de R$ 115,00. Uma exclusão de serviço sem vínculos propagou ao MongoDB, e o reenvio obsoleto encontrou o tombstone. A interface JavaFX pode executar o roteiro, mas o cenário automatizado integrado usa os serviços Desktop.

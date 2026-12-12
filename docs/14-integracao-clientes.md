@@ -38,3 +38,7 @@ mvn -pl desktop-orm -am -Pintegration-it verify
 ```
 
 `ClientesEntreBancosIT` cria um arquivo SQLite temporário e inicia a API como processo separado. O cenário usa o serviço de clientes do Desktop e HTTP real, sem injetar diretamente os registros nos bancos. Ele insere um cliente antes de iniciar o Camel para verificar a retenção, consulta o UUID pela API, verifica a confirmação na outbox, insere outro cliente por HTTP e consulta o mesmo UUID pelo serviço Desktop. Ao reabrir o SQLite, os registros permanecem disponíveis. A validação utiliza a camada de serviços do Desktop, sem abrir a janela JavaFX.
+
+## Expansão do cenário
+
+A suíte também cadastra equipamentos nos dois sentidos, técnicos e serviços pelo Desktop, abre uma ordem por HTTP, executa o atendimento no serviço Desktop e consulta o agregado entregue na API. Os testes usam bancos e Redis isolados. Consulte o [roteiro de demonstração](16-demonstracao-integrada.md).
