@@ -12,7 +12,7 @@ Registros dispersos dificultam reconstruir o andamento de reparos, localizar o h
 | --- | --- | --- |
 | `desktop-orm/` | Cadastros, diagnóstico, orçamento, aprovação, manutenção e histórico (RF01–RF12) | JavaFX, MVC, ORMLite e SQLite |
 | `api-odm/` | Cadastro e consulta, abertura de solicitações e leitura da situação e do histórico (RF13–RF20) | Spring Boot, Spring Web, Spring Data MongoDB, Jackson e OpenAPI |
-| `integrador/` | Planejamento dos eventos de sincronização para a segunda entrega (RF21–RF27) | Redis Pub/Sub e Lettuce, previstos |
+| `integrador/` | Roteamento de eventos e confirmações para a segunda entrega (RF21–RF27) | Apache Camel, Redis Pub/Sub e Lettuce |
 | `docs/` e `relatorios/` | Documentação acadêmica, diagramas, demonstração, testes e relatórios individuais | Markdown, PlantUML e JavaDoc |
 | `pom.xml`, `compose.yaml` e `.github/workflows/` | Build, MongoDB local e validação automatizada | Java 21, Maven, Docker Compose e GitHub Actions |
 

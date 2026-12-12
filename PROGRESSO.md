@@ -89,3 +89,9 @@ Preparação técnica concluída. A [primeira entrega](docs/11-primeira-entrega.
 A [auditoria do histórico](docs/03-divisao-tarefas.md#evidências-verificáveis-de-execução), o [modelo individual](relatorios/MODELO_RELATORIO_INDIVIDUAL.md), o [relatório de Davi Duarte Neco](relatorios/relatorio-individual-davi-neco.md), o [roteiro](docs/12-roteiro-demonstracao.md) e a [sugestão para o fórum](docs/texto-entrega-forum.md) acompanham a documentação.
 
 O relatório individual de Davi Duarte Neco está consolidado. Davi Duarte Neco é o único integrante do Grupo 6 e responde por todas as atividades e contribuições discentes do projeto. A publicação no fórum permanece pendente. A integração pertence à segunda entrega.
+
+## Etapa 13 — Integrador Redis e Camel
+
+O terceiro módulo Maven executa duas rotas Camel com Lettuce. O protocolo usa UUID textual, modelo canônico, validação explícita e canais distintos para eventos, comandos, confirmações e falhas. O teste com Redis autenticado verificou PING, publicação, assinatura, reenvio e confirmação na fila de encaminhamento. A suíte inicial aprovou 87 testes padrão e 97 com MongoDB. A suíte do integrador aprovou dois testes padrão e um teste Redis.
+
+O [guia do integrador](docs/13-integrador.md) descreve os limites de entrega. A sincronização entre aplicações, a idempotência nos destinos, a outbox de origem e a reconciliação pelo estado dos bancos ainda precisam de implementação e validação.

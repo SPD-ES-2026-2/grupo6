@@ -1,0 +1,17 @@
+{
+  "eventId": "10000000-0000-4000-8000-000000000001",
+  "entityId": "20000000-0000-4000-8000-000000000001",
+  "entityType": "CLIENTE",
+  "operation": "CREATE",
+  "source": "DESKTOP",
+  "occurredAt": "2026-12-12T12:00:00Z",
+  "schemaVersion": 1,
+  "revision": 1,
+  "payload": {
+    "id": "20000000-0000-4000-8000-000000000001",
+    "nome": "Cliente fictício",
+    "cpf": "00000000000",
+    "telefone": "0000",
+    "email": "cliente@example.test"
+  }
+}
