@@ -20,6 +20,12 @@ import java.util.UUID;
 public class OrdemServicoService {
 
     private final OrdemServicoRepository ordens;
+    private IntegracaoClientesMongo integracao;
+
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    void configurarIntegracao(IntegracaoClientesMongo integracao) {
+        this.integracao = integracao;
+    }
     private final OrdemServicoConsultas consultas;
     private final EquipamentoService equipamentos;
     private final ClienteService clientes;
@@ -37,9 +43,11 @@ public class OrdemServicoService {
     public OrdemServicoDocument abrir(SolicitacaoAssistencia dados) {
         EquipamentoDocument equipamento = equipamentos.consultar(dados.equipamentoId());
         clientes.consultar(equipamento.clienteId());
-        return ordens.insert(new OrdemServicoDocument(UUID.randomUUID().toString(), equipamento.id(), null,
+        var modelo = new OrdemServicoDocument(UUID.randomUUID().toString(), equipamento.id(), null,
                 relogio.instant(), null, dados.descricaoProblema(), StatusOrdemServico.ABERTA,
-                BigDecimal.ZERO, null, List.of()));
+                BigDecimal.ZERO, null, List.of());
+        return integracao == null ? ordens.insert(modelo)
+                : integracao.cadastrar(br.ufg.sate.integrador.Evento.Tipo.ORDEM, modelo);
     }
 
     public OrdemServicoDocument consultar(String id) {

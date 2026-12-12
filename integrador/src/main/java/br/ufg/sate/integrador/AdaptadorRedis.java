@@ -21,18 +21,18 @@ public final class AdaptadorRedis implements AutoCloseable {
     public interface Persistencia {
         List<Evento> pendentes() throws Exception;
         void confirmar(Confirmacao confirmacao) throws Exception;
-        void aplicar(Evento evento, Canonico.Cliente cliente) throws Exception;
+        void aplicar(Evento evento, Canonico.Entidade entidade) throws Exception;
     }
 
     public record Confirmacao(UUID eventId, Evento.Origem destino, Resultado resultado) {}
-    public enum Resultado { APLICADO, REJEITADO }
+    public enum Resultado { APLICADO, REJEITADO, ESGOTADO }
 
     public static final class Conflito extends Exception {}
 
     private record Mensagem(String canal, String corpo) {}
     private record Comando(Evento.Origem destino, Evento evento, com.fasterxml.jackson.databind.JsonNode dados) {}
 
-    private final ContratoEventos contrato = new ContratoEventos();
+    private static final ContratoEventos CONTRATO = new ContratoEventos();
     private final ArrayBlockingQueue<Mensagem> mensagens = new ArrayBlockingQueue<>(256);
     private final java.util.concurrent.ScheduledExecutorService executor = Executors.newSingleThreadScheduledExecutor();
     private final RedisClient redis;
@@ -62,7 +62,7 @@ public final class AdaptadorRedis implements AutoCloseable {
                         }
                     }
                     for (Evento evento : persistencia.pendentes()) {
-                        comandos.sync().publish(canais.eventos(origem), contrato.escrever(evento));
+                        comandos.sync().publish(canais.eventos(origem), CONTRATO.escrever(evento));
                     }
                 } catch (Exception ex) {
                     LOG.warn("Integração temporariamente indisponível ({})", ex.getClass().getSimpleName());
@@ -90,34 +90,39 @@ public final class AdaptadorRedis implements AutoCloseable {
 
             private void processar(Mensagem mensagem) throws Exception {
                 if (mensagem.canal().equals(canais.confirmacoes())) {
-                    var ack = contrato.ler(mensagem.corpo(), Confirmacao.class);
+                    var ack = CONTRATO.ler(mensagem.corpo(), Confirmacao.class);
                     if (ack != null && ack.destino() == origem.destino() && ack.eventId() != null
                             && ack.resultado() != null) persistencia.confirmar(ack);
                     return;
                 }
-                var comando = contrato.ler(mensagem.corpo(), Comando.class);
+                var comando = CONTRATO.ler(mensagem.corpo(), Comando.class);
                 if (comando == null || comando.destino() != origem || comando.evento() == null) return;
                 Evento evento = comando.evento();
-                if (evento.entityType() != Evento.Tipo.CLIENTE) return;
-                var cliente = (Canonico.Cliente) contrato.validar(evento, origem.destino());
+
+                var entidade = CONTRATO.validar(evento, origem.destino());
                 Resultado resultado = Resultado.APLICADO;
                 try {
-                    persistencia.aplicar(evento, cliente);
+                    persistencia.aplicar(evento, entidade);
                 } catch (Conflito ex) {
                     resultado = Resultado.REJEITADO;
                     LOG.warn("Conflito no evento {}", evento.eventId());
                 }
                 comandos.sync().publish(canais.confirmacoes(),
-                        contrato.escrever(new Confirmacao(evento.eventId(), origem, resultado)));
+                        CONTRATO.escrever(new Confirmacao(evento.eventId(), origem, resultado)));
             }
         }, 0, 1, TimeUnit.SECONDS);
     }
 
     public static Evento cliente(UUID eventId, Evento.Origem origem, long revisao, Evento.Operacao operacao,
                                  UUID id, Canonico.Cliente cliente) {
-        return new Evento(eventId, id, Evento.Tipo.CLIENTE, operacao, origem,
+        return evento(eventId, origem, revisao, Evento.Tipo.CLIENTE, operacao, id, cliente);
+    }
+
+    public static Evento evento(UUID eventId, Evento.Origem origem, long revisao, Evento.Tipo tipo,
+                                 Evento.Operacao operacao, UUID id, Canonico.Entidade entidade) {
+        return new Evento(eventId, id, tipo, operacao, origem,
                 Instant.now().truncatedTo(ChronoUnit.MILLIS), 1, revisao, null,
-                new com.fasterxml.jackson.databind.ObjectMapper().valueToTree(cliente));
+                CONTRATO.payload(entidade));
     }
 
     @Override

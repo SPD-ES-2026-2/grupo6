@@ -113,7 +113,8 @@ final class IntegracaoClientesSqlite implements AdaptadorRedis.Persistencia {
     }
 
     @Override
-    public void aplicar(Evento evento, Canonico.Cliente dados) throws Exception {
+    public void aplicar(Evento evento, Canonico.Entidade entidade) throws Exception {
+        var dados = (Canonico.Cliente) entidade;
         boolean conflito = banco.emTransacao(() -> {
             UUID id = evento.entityId();
             long atual;

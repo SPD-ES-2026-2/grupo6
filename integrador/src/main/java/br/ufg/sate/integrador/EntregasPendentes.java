@@ -51,7 +51,7 @@ final class EntregasPendentes {
             String falha = redis.hget(chaves[2], id.toString());
             if (aplicado != null || falha != null) {
                 // Reenvia o resultado terminal se a origem perdeu a primeira notificação.
-                String resultado = aplicado == null ? "REJEITADO" : "APLICADO";
+                String resultado = aplicado != null ? "APLICADO" : "REJEITADO".equals(falha) ? "REJEITADO" : "ESGOTADO";
                 redis.publish(canais.confirmacoes(), "{\"eventId\":\"" + id + "\",\"destino\":\""
                         + destino + "\",\"resultado\":\"" + resultado + "\"}");
             }

@@ -17,6 +17,12 @@ public class EquipamentoService {
     private static final Sort ORDEM = Sort.by("tipo", "marca", "modelo", "id");
 
     private final EquipamentoRepository equipamentos;
+    private IntegracaoClientesMongo integracao;
+
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    void configurarIntegracao(IntegracaoClientesMongo integracao) {
+        this.integracao = integracao;
+    }
     private final ClienteService clientes;
 
     public EquipamentoService(EquipamentoRepository equipamentos, ClienteService clientes) {
@@ -26,8 +32,10 @@ public class EquipamentoService {
 
     public EquipamentoDocument cadastrar(CadastroEquipamento dados) {
         String clienteId = clientes.consultar(dados.clienteId()).id();
-        return equipamentos.insert(new EquipamentoDocument(UUID.randomUUID().toString(), dados.tipo(),
-                dados.marca(), dados.modelo(), dados.numeroSerie(), clienteId));
+        var modelo = new EquipamentoDocument(UUID.randomUUID().toString(), dados.tipo(),
+                dados.marca(), dados.modelo(), dados.numeroSerie(), clienteId);
+        return integracao == null ? equipamentos.insert(modelo)
+                : integracao.cadastrar(br.ufg.sate.integrador.Evento.Tipo.EQUIPAMENTO, modelo);
     }
 
     public EquipamentoDocument consultar(String id) {

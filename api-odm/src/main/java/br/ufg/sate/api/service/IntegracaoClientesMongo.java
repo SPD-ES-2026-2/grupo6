@@ -32,10 +32,23 @@ class IntegracaoClientesMongo implements AdaptadorRedis.Persistencia {
     private static final String EVENTO = "_integracao.evento";
     private static final String RESULTADO = "_integracao.resultado";
     private final MongoTemplate mongo;
+    private final IntegracaoAgregadosMongo agregados;
     private final AdaptadorRedis adaptador;
 
     IntegracaoClientesMongo(MongoTemplate mongo, Environment ambiente) {
         this.mongo = mongo;
+        agregados = new IntegracaoAgregadosMongo(mongo);
+        if (ambiente.getProperty("SATE_RECONCILIAR", Boolean.class, false)) {
+            for (String colecao : List.of("clientes", "equipamentos", "ordens_servico")) {
+                var documentos = mongo.getCollection(colecao);
+                for (Document anterior : documentos.find(Filters.and(Filters.eq(ORIGEM, "API"),
+                        Filters.in(RESULTADO, "APLICADO", "ESGOTADO")))) {
+                    documentos.updateOne(Filters.and(Filters.eq("_id", anterior.getString("_id")),
+                            Filters.eq(ORIGEM, "API"), Filters.in(RESULTADO, "APLICADO", "ESGOTADO")),
+                            Updates.combine(Updates.set(EVENTO, UUID.randomUUID().toString()), Updates.unset(RESULTADO)));
+                }
+            }
+        }
         adaptador = new AdaptadorRedis(ambiente.getRequiredProperty("SATE_REDIS_URI"),
                 new Canais(ambiente.getProperty("SATE_REDIS_PREFIX", "sate")), Evento.Origem.API, this);
     }
@@ -50,6 +63,10 @@ class IntegracaoClientesMongo implements AdaptadorRedis.Persistencia {
                 .append("evento", UUID.randomUUID().toString())
                 .append("instante", java.util.Date.from(Instant.now().truncatedTo(ChronoUnit.MILLIS)));
 
+    }
+
+    <T> T cadastrar(Evento.Tipo tipo, T modelo) {
+        return agregados.cadastrar(tipo, modelo);
     }
 
     private MongoCollection<Document> clientes() {
@@ -73,17 +90,24 @@ class IntegracaoClientesMongo implements AdaptadorRedis.Persistencia {
             eventos.add(new Evento(evento.eventId(), id, evento.entityType(), evento.operation(), evento.source(),
                     dados.getDate("instante").toInstant(), 1, 1, null, evento.payload()));
         }
+        agregados.pendentes(eventos);
         return eventos;
     }
 
     @Override
     public void confirmar(AdaptadorRedis.Confirmacao ack) {
+        agregados.confirmar(ack);
         clientes().updateOne(Filters.and(Filters.eq(ORIGEM, "API"), Filters.eq(EVENTO, ack.eventId().toString()),
                 Filters.exists(RESULTADO, false)), Updates.set(RESULTADO, ack.resultado().name()));
     }
 
     @Override
-    public void aplicar(Evento evento, Canonico.Cliente dados) throws Exception {
+    public void aplicar(Evento evento, Canonico.Entidade entidade) throws Exception {
+        if (evento.entityType() != Evento.Tipo.CLIENTE) {
+            agregados.aplicar(evento, entidade);
+            return;
+        }
+        var dados = (Canonico.Cliente) entidade;
         String id = evento.entityId().toString();
         Document atual = clientes().find(Filters.eq("_id", id)).first();
         if (atual != null) {
@@ -91,8 +115,11 @@ class IntegracaoClientesMongo implements AdaptadorRedis.Persistencia {
             if (meta == null || !"DESKTOP".equals(meta.getString("origem"))) throw new AdaptadorRedis.Conflito();
             if (meta.getLong("revisao") >= evento.revision()) return;
         }
-        // A exclusão física requer proteger referências concorrentes em outras coleções.
-        if (dados == null) throw new AdaptadorRedis.Conflito();
+        if (dados == null) {
+            agregados.excluir(evento, atual);
+            return;
+        }
+        if (agregados.excluido(Evento.Tipo.CLIENTE, id)) return;
 
         var cliente = new ClienteDocument(id, dados.nome(), dados.cpf(), dados.telefone(), dados.email());
         var substituto = bson(cliente).append("_integracao",

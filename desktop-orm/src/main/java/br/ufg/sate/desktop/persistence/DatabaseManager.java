@@ -61,7 +61,7 @@ public final class DatabaseManager implements AutoCloseable {
 
     /** Ativa a integração de clientes nesse banco quando uma URI foi configurada. */
     public br.ufg.sate.integrador.AdaptadorRedis integrarClientes(String uri, String prefixo) throws SQLException {
-        var persistencia = new IntegracaoClientesSqlite(this, conexao);
+        var persistencia = new IntegracaoCadastrosSqlite(this, conexao);
         return new br.ufg.sate.integrador.AdaptadorRedis(uri, new br.ufg.sate.integrador.Canais(prefixo),
                 br.ufg.sate.integrador.Evento.Origem.DESKTOP, persistencia);
     }
