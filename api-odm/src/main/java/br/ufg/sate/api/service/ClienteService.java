@@ -18,14 +18,21 @@ public class ClienteService {
     private static final Sort ORDEM = Sort.by("nome", "id");
 
     private final ClienteRepository clientes;
+    private IntegracaoClientesMongo integracao;
+
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    void configurarIntegracao(IntegracaoClientesMongo integracao) {
+        this.integracao = integracao;
+    }
 
     public ClienteService(ClienteRepository clientes) {
         this.clientes = clientes;
     }
 
     public ClienteDocument cadastrar(CadastroCliente dados) {
-        return clientes.insert(new ClienteDocument(UUID.randomUUID().toString(), dados.nome(), dados.cpf(),
-                dados.telefone(), dados.email()));
+        var cliente = new ClienteDocument(UUID.randomUUID().toString(), dados.nome(), dados.cpf(),
+                dados.telefone(), dados.email());
+        return integracao == null ? clientes.insert(cliente) : integracao.cadastrar(cliente);
     }
 
     public ClienteDocument consultar(String id) {

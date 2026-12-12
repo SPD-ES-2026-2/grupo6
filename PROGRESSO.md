@@ -95,3 +95,9 @@ O relatório individual de Davi Duarte Neco está consolidado. Davi Duarte Neco 
 O terceiro módulo Maven executa duas rotas Camel com Lettuce. O protocolo usa UUID textual, modelo canônico, validação explícita e canais distintos para eventos, comandos, confirmações e falhas. O teste com Redis autenticado verificou PING, publicação, assinatura, reenvio e confirmação na fila de encaminhamento. A suíte inicial aprovou 87 testes padrão e 97 com MongoDB. A suíte do integrador aprovou dois testes padrão e um teste Redis.
 
 O [guia do integrador](docs/13-integrador.md) descreve os limites de entrega. A sincronização entre aplicações, a idempotência nos destinos, a outbox de origem e a reconciliação pelo estado dos bancos ainda precisam de implementação e validação.
+
+## Etapa 14 — Fluxo de clientes
+
+Os adaptadores de cliente foram conectados às aplicações. A outbox SQLite é transacional e a pendência MongoDB é incorporada ao cliente na criação. O cenário de integração com SQLite, MongoDB, Redis e Camel reais aprovou o cadastro nos dois sentidos, a preservação dos UUIDs, a confirmação de gravação e a recuperação dos clientes após reabrir o SQLite. A [documentação do fluxo](docs/14-integracao-clientes.md) descreve como reproduzir o teste.
+
+A integração das demais entidades, a reconciliação completa, a validação final e o pacote da segunda entrega permanecem pendentes.

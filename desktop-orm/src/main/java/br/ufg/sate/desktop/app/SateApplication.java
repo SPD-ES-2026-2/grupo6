@@ -13,6 +13,7 @@ import javafx.stage.Stage;
 /** Ponto de composição e ciclo de vida da aplicação Desktop. */
 public final class SateApplication extends Application {
     private DatabaseManager banco;
+    private br.ufg.sate.integrador.AdaptadorRedis integracao;
 
     @Override
     public void start(Stage janela) {
@@ -28,6 +29,10 @@ public final class SateApplication extends Application {
     void abrirJanela(Stage janela, Path caminho) throws SQLException, IOException {
         com.j256.ormlite.logger.Logger.setGlobalLogLevel(com.j256.ormlite.logger.Level.WARNING);
         banco = caminho == null ? new DatabaseManager() : new DatabaseManager(caminho);
+        String uriRedis = System.getenv("SATE_REDIS_URI");
+        if (uriRedis != null && !uriRedis.isBlank()) {
+            integracao = banco.integrarClientes(uriRedis, System.getenv().getOrDefault("SATE_REDIS_PREFIX", "sate"));
+        }
         var navegacao = new Navegacao(ServicosDesktop.criar(banco.connectionSource()), janela);
         var cena = new Scene(navegacao.carregarPrincipal(), 1220, 790);
         cena.getStylesheets().add(getClass().getResource("/css/sate.css").toExternalForm());
@@ -40,6 +45,9 @@ public final class SateApplication extends Application {
 
     @Override
     public void stop() throws SQLException {
+        if (integracao != null) {
+            integracao.close();
+        }
         if (banco != null) {
             banco.close();
             banco = null;
