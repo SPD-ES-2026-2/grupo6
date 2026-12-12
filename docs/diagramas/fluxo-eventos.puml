@@ -1,0 +1,26 @@
+@startuml
+title SATE — Encaminhamento de eventos
+participant "Aplicação de origem" as Origem
+queue "Redis Pub/Sub" as PubSub
+participant "Integrador Camel" as Camel
+database "Pendências Redis (AOF)" as Fila
+participant "Aplicação de destino (etapa 14)" as Destino
+Origem -> PubSub : evento versionado
+PubSub -> Camel : canal da origem
+Camel -> Camel : valida e traduz para modelo canônico
+alt Evento válido
+  Camel -> Fila : registra por eventId e destino
+  Camel -> PubSub : publica comando
+  PubSub --> Destino : canal de comandos
+  alt Confirmação de destino
+    Destino --> PubSub : APLICADO ou REJEITADO
+    PubSub -> Camel : canal de confirmações
+    Camel -> Fila : registra resultado e remove pendência
+  else Sem confirmação
+    Camel -> Fila : consulta pendências
+    Camel -> PubSub : reenvia com limite de tentativas
+  end
+else Evento inválido
+  Camel -> PubSub : notifica falha sem payload
+end
+@enduml
