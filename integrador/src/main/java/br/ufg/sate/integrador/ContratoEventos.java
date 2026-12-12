@@ -32,6 +32,10 @@ public final class ContratoEventos {
         return json.readValue(mensagem, Evento.class);
     }
 
+    com.fasterxml.jackson.databind.JsonNode payload(Canonico.Entidade entidade) {
+        return json.valueToTree(entidade);
+    }
+
     public String escrever(Object objeto) throws JsonProcessingException {
         return json.writeValueAsString(objeto);
     }

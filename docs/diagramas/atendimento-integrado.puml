@@ -1,0 +1,29 @@
+@startuml
+title SATE — Abertura e atendimento integrado
+actor Cliente
+participant "API REST" as API
+database MongoDB
+queue "Redis Pub/Sub" as Redis
+participant "Apache Camel" as Camel
+participant "Desktop ORM" as Desktop
+database SQLite
+Cliente -> API : POST solicitação
+API -> MongoDB : grava ordem e pendência
+API --> Cliente : 201 e UUID
+API -> Redis : evento de criação
+Redis -> Camel : entrega ao assinante
+Camel -> Redis : comando para Desktop
+Redis -> Desktop : aplicação da solicitação
+Desktop -> SQLite : ordem ABERTA e revisão
+Desktop -> Redis : confirma persistência
+Desktop -> SQLite : atendimento, diagnóstico, itens e entrega
+SQLite --> Desktop : snapshot ENTREGUE
+Desktop -> Redis : revisão do agregado
+Redis -> Camel : entrega ao assinante
+Camel -> Redis : comando para API
+Redis -> API : aplicação do snapshot
+API -> MongoDB : substituição condicionada à revisão
+API -> Redis : confirma persistência
+Cliente -> API : GET ordem e histórico
+API --> Cliente : diagnóstico, itens, total e situação
+@enduml

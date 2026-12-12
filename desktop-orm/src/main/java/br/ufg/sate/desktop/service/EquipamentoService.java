@@ -39,6 +39,7 @@ public final class EquipamentoService {
 
     public Equipamento atualizar(UUID id, UUID clienteId, String tipo, String marca, String modelo, String numeroSerie) {
         return Operacoes.transacao(fonte, () -> {
+            conferirAutoridade(id);
             Equipamento atual = Operacoes.exigir(dao.buscarPorId(id), "Equipamento não encontrado.");
             Cliente destino = cliente(clienteId);
             if (!destino.equals(atual.getCliente()) && !ordens.listarPorEquipamento(id).isEmpty()) {
@@ -70,9 +71,17 @@ public final class EquipamentoService {
 
     public void excluir(UUID id) {
         Operacoes.executar(() -> {
+            conferirAutoridade(id);
             Operacoes.exigirAlteracao(dao.excluir(id), "Equipamento não encontrado.");
             return null;
         }, "Não é possível excluir um equipamento vinculado a uma ordem de serviço.");
+    }
+
+    private void conferirAutoridade(UUID id) throws SQLException {
+        if (id != null && dao.ehReplica(id)) {
+            throw new ServicoException(ServicoException.Categoria.REGRA_NEGOCIO,
+                    "O equipamento pertence à aplicação de origem.");
+        }
     }
 
     private Cliente cliente(UUID id) throws SQLException {

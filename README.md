@@ -12,7 +12,7 @@ Registros dispersos dificultam reconstruir o andamento de reparos, localizar o h
 | --- | --- | --- |
 | `desktop-orm/` | Cadastros, diagnóstico, orçamento, aprovação, manutenção e histórico (RF01–RF12) | JavaFX, MVC, ORMLite e SQLite |
 | `api-odm/` | Cadastro e consulta, abertura de solicitações e leitura da situação e do histórico (RF13–RF20) | Spring Boot, Spring Web, Spring Data MongoDB, Jackson e OpenAPI |
-| `integrador/` | Roteamento de eventos e confirmações para a segunda entrega (RF21–RF27) | Apache Camel, Redis Pub/Sub e Lettuce |
+| `integrador/` | Integração por eventos entre Desktop e API | Apache Camel, Redis Pub/Sub e Lettuce |
 | `docs/` e `relatorios/` | Documentação acadêmica, diagramas, demonstração, testes e relatórios individuais | Markdown, PlantUML e JavaDoc |
 | `pom.xml`, `compose.yaml` e `.github/workflows/` | Build, MongoDB local e validação automatizada | Java 21, Maven, Docker Compose e GitHub Actions |
 
@@ -49,6 +49,8 @@ Com a API em execução, abra [Swagger UI](http://127.0.0.1:8080/swagger-ui/inde
 - [Requisitos](docs/requisitos.md), [regras de negócio](docs/regras-de-negocio.md), [escopo](docs/escopo.md) e [matriz de rastreabilidade](docs/09-matriz-rastreabilidade.md)
 - [Modelo de relatório individual](relatorios/MODELO_RELATORIO_INDIVIDUAL.md) e [acompanhamento](PROGRESSO.md)
 
-## Situação da entrega
+## Integração e entregas
 
-A primeira entrega reúne 20 de 27 requisitos funcionais, **74,07% por contagem de requisitos**. Desktop e API funcionam com bancos independentes. A API destina-se ao uso acadêmico local com dados fictícios e ainda carece de autenticação de usuários finais. A segunda entrega prevê modelo canônico, eventos de sincronização, idempotência e reconciliação. [Escopo e limitações da primeira entrega](docs/11-primeira-entrega.md#12-limitações).
+A primeira entrega documenta o Desktop e a API em bancos independentes. Na segunda entrega, os três módulos executam a sincronização de cadastros e ordens. A API abre solicitações e o Desktop conduz o atendimento. O modelo canônico preserva UUID, instantes, diagnóstico e preços históricos.
+
+O [guia da segunda entrega](docs/15-entrega-final.md) inclui instalação, variáveis de ambiente, comandos dos três processos, testes e limitações. O [roteiro integrado](docs/16-demonstracao-integrada.md) demonstra a solicitação aberta na API e o atendimento concluído no Desktop. A [matriz](docs/09-matriz-rastreabilidade.md) discrimina o que foi validado.

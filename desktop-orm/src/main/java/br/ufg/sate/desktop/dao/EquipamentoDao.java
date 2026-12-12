@@ -21,4 +21,12 @@ public final class EquipamentoDao extends DaoBase<Equipamento> {
     public List<Equipamento> buscarPorNumeroSerie(String numeroSerie) throws SQLException {
         return listarPor("numero_serie", textoDaConsulta(numeroSerie));
     }
+
+    public boolean ehReplica(java.util.UUID id) throws java.sql.SQLException {
+        synchronized (fonte) {
+            return dao.queryRawValue("SELECT count(*) FROM sqlite_master WHERE name = 'integracao_replica'") != 0
+                    && dao.queryRawValue("SELECT count(*) FROM integracao_replica WHERE tipo='EQUIPAMENTO' AND id=?",
+                            id.toString()) != 0;
+        }
+    }
 }

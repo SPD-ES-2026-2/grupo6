@@ -12,6 +12,17 @@ public final class ClienteDao extends DaoBase<Cliente> {
         super(fonte, Cliente.class);
     }
 
+    /** Verifica a autoridade de um cadastro quando a integração está habilitada. */
+    public boolean ehReplica(java.util.UUID id) throws SQLException {
+        synchronized (fonte) {
+            if (dao.queryRawValue("SELECT count(*) FROM sqlite_master WHERE name = 'integracao_cliente_replica'") == 0) {
+                return false;
+            }
+            return dao.queryRawValue("SELECT count(*) FROM integracao_cliente_replica WHERE cliente = ?",
+                    id.toString()) != 0;
+        }
+    }
+
     /** Busca pelo CPF com ou sem máscara. */
     public Optional<Cliente> buscarPorCpf(String cpf) throws SQLException {
         return buscarUmPor("cpf", Cliente.normalizarCpf(cpf));

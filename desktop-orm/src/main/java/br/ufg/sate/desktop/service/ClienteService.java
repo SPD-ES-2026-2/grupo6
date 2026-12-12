@@ -33,6 +33,7 @@ public final class ClienteService {
 
     public Cliente atualizar(UUID id, String nome, String cpf, String telefone, String email) {
         return Operacoes.transacao(fonte, () -> {
+            conferirAutoridade(id);
             Operacoes.exigir(dao.buscarPorId(id), "Cliente não encontrado.");
             Cliente cliente = new Cliente(id, nome, cpf, telefone, email);
             conferirCpf(cliente);
@@ -60,9 +61,17 @@ public final class ClienteService {
 
     public void excluir(UUID id) {
         Operacoes.executar(() -> {
+            conferirAutoridade(id);
             Operacoes.exigirAlteracao(dao.excluir(id), "Cliente não encontrado.");
             return null;
         }, "Não é possível excluir um cliente vinculado a equipamentos.");
+    }
+
+    private void conferirAutoridade(UUID id) throws SQLException {
+        if (id != null && dao.ehReplica(id)) {
+            throw new ServicoException(ServicoException.Categoria.REGRA_NEGOCIO,
+                    "O cadastro pertence à aplicação de origem.");
+        }
     }
 
     private void conferirCpf(Cliente cliente) throws SQLException {
